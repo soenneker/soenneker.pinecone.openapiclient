@@ -39,12 +39,12 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <summary>Object that contains the next pagination token to continue a previous listing operation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607PaginationResponse? Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607PaginationResponse? _explicitNullValuePagination = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610PaginationResponse? Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610PaginationResponse? _explicitNullValuePagination = default!;
 #nullable restore
 #else
-        public global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607PaginationResponse Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607PaginationResponse _explicitNullValuePagination = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610PaginationResponse Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610PaginationResponse _explicitNullValuePagination = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.OperationList"/> and sets the default values.
@@ -72,7 +72,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "operations", n => { Operations = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.OperationModel>(global::Soenneker.Pinecone.OpenApiClient.Models.OperationModel.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "pagination", n => { Pagination = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607PaginationResponse>(global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607PaginationResponse.CreateFromDiscriminatorValue); } },
+                { "pagination", n => { Pagination = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610PaginationResponse>(global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610PaginationResponse.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -83,7 +83,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.OperationModel>("operations", Operations);
-            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607PaginationResponse>("pagination", Pagination);
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610PaginationResponse>("pagination", Pagination);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

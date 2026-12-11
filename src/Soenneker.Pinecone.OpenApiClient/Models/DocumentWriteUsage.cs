@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// Usage information for the `upsert_documents` and `update_documents` operations.Present only when the request embedded text, that is, when it wrote text to a field whose schema declares `embed` or `sparse_embed`. A request that embedded nothing returns no `usage`.
+    /// Usage information for the `upsert_documents` and `update_documents` operations.On an index with a `media` field, present on every response. On other indexes, present only when the request embedded text.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DocumentWriteUsage : IAdditionalDataHolder, IParsable
@@ -18,15 +18,32 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("embed_media") is null) { _explicitNullValueEmbedMedia = default!; _explicitNullProperties?.Remove("embed_media"); }
+            else if (parseNode.GetChildNode("embed_media") is { } nullNodeEmbedMedia && nullNodeEmbedMedia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmbedMedia = null;
             if (parseNode.GetChildNode("embed_total_tokens") is null) { _explicitNullValueEmbedTotalTokens = default!; _explicitNullProperties?.Remove("embed_total_tokens"); }
             else if (parseNode.GetChildNode("embed_total_tokens") is { } nullNodeEmbedTotalTokens && nullNodeEmbedTotalTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmbedTotalTokens = null;
+            if (parseNode.GetChildNode("model_transfer_bytes") is null) { _explicitNullValueModelTransferBytes = default!; _explicitNullProperties?.Remove("model_transfer_bytes"); }
+            else if (parseNode.GetChildNode("model_transfer_bytes") is { } nullNodeModelTransferBytes && nullNodeModelTransferBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModelTransferBytes = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The total number of tokens Pinecone embedded for the request, summed over every embedding call it made, dense and sparse, across all fields and models. Documents aren&apos;t deduplicated by `_id` within an upsert, so every entry&apos;s text is embedded and counted, including entries that repeat an `_id`.</summary>
+        /// <summary>The files the model embedded for the request, as a count per unit, such as `images` and `pdf_pages`. Each model reports its own units, and more may be added: ignore units you don&apos;t recognize. Empty when the request embedded no file. Present only on an index with a `media` field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsageEmbedMediaProperty? EmbedMedia { get => _explicitNullValueEmbedMedia; set { _explicitNullValueEmbedMedia = value; AdditionalData?.Remove("embed_media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("embed_media"); else _explicitNullProperties?.Remove("embed_media"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsageEmbedMediaProperty? _explicitNullValueEmbedMedia = default!;
+#nullable restore
+#else
+        public global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsageEmbedMediaProperty EmbedMedia { get => _explicitNullValueEmbedMedia; set { _explicitNullValueEmbedMedia = value; AdditionalData?.Remove("embed_media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("embed_media"); else _explicitNullProperties?.Remove("embed_media"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsageEmbedMediaProperty _explicitNullValueEmbedMedia = default!;
+#endif
+        /// <summary>The total number of tokens Pinecone embedded for the request, summed over every embedding call it made, dense and sparse, across all fields and models. Documents aren&apos;t deduplicated by `_id` within an upsert, so every entry&apos;s text is embedded and counted, including entries that repeat an `_id`. `0` when the request embedded only files.</summary>
         public int? EmbedTotalTokens { get => _explicitNullValueEmbedTotalTokens; set { _explicitNullValueEmbedTotalTokens = value; AdditionalData?.Remove("embed_total_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("embed_total_tokens"); else _explicitNullProperties?.Remove("embed_total_tokens"); } }
         private int? _explicitNullValueEmbedTotalTokens = default!;
+        /// <summary>The bytes of the files the request sent to the embedding model, as decoded from base64. `0` when the request sent no file. Present only on an index with a `media` field.</summary>
+        public long? ModelTransferBytes { get => _explicitNullValueModelTransferBytes; set { _explicitNullValueModelTransferBytes = value; AdditionalData?.Remove("model_transfer_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_transfer_bytes"); else _explicitNullProperties?.Remove("model_transfer_bytes"); } }
+        private long? _explicitNullValueModelTransferBytes = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsage"/> and sets the default values.
         /// </summary>
@@ -52,7 +69,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "embed_media", n => { EmbedMedia = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsageEmbedMediaProperty>(global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsageEmbedMediaProperty.CreateFromDiscriminatorValue); } },
                 { "embed_total_tokens", n => { EmbedTotalTokens = n.GetIntValue(); } },
+                { "model_transfer_bytes", n => { ModelTransferBytes = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -62,7 +81,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentWriteUsageEmbedMediaProperty>("embed_media", EmbedMedia);
             writer.WriteIntValue("embed_total_tokens", EmbedTotalTokens);
+            writer.WriteLongValue("model_transfer_bytes", ModelTransferBytes);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

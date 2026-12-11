@@ -39,9 +39,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_control.Assistants.Item
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -54,9 +54,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_control.Assistants.Item
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -68,9 +68,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_control.Assistants.Item
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.Assistant"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.Assistant?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -83,9 +83,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_control.Assistants.Item
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantControl202610ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -94,22 +94,22 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_control.Assistants.Item
         /// <summary>
         /// Update an existing assistant. You can modify the assistant&apos;s instructions.For guidance and examples, see [Manage assistants](https://docs.pinecone.io/guides/assistant/manage-assistants#add-instructions-to-an-assistant).
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResult"/></returns>
         /// <param name="body">The configuration updates for the assistant.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResponse?> PatchAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResult?> PatchAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResponse> PatchAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResult> PatchAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResponse>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResult>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.UpdateAssistantResult.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Delete an existing assistant.For guidance and examples, see [Manage assistants](https://docs.pinecone.io/guides/assistant/manage-assistants#delete-an-assistant)

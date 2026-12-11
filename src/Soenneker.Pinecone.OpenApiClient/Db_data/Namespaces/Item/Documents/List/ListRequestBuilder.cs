@@ -36,31 +36,31 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_data.Namespaces.Item.Documents.Lis
         /// <summary>
         /// List documents in a namespace.Returns up to 100 documents per page by default, in sorted order (bitwise &quot;C&quot; collation). Use the optional `prefix` parameter to limit results to documents whose IDs start with a given prefix. When there are more documents to return, the response includes a `pagination` token you can pass to retrieve the next page. When no `pagination` token is returned, there are no more documents to list.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResult"/></returns>
         /// <param name="body">The request for the `list_documents` operation.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ListDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 4XX or 5XX status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ListDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResponse?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResult?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResponse> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResult> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ListDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
-                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ListDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResponse>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResult>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.ListDocumentsResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List documents in a namespace.Returns up to 100 documents per page by default, in sorted order (bitwise &quot;C&quot; collation). Use the optional `prefix` parameter to limit results to documents whose IDs start with a given prefix. When there are more documents to return, the response includes a `pagination` token you can pass to retrieve the next page. When no `pagination` token is returned, there are no more documents to list.

@@ -49,31 +49,31 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item
         /// <summary>
         /// List all files in an assistant, with an option to filter files with metadata.For guidance and examples, see [Manage files](https://docs.pinecone.io/guides/assistant/manage-files#list-files-in-an-assistant).
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResult"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item.WithAssistantNameItemRequestBuilder.WithAssistantNameItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResult?> GetAsync(Action<RequestConfiguration<global::Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item.WithAssistantNameItemRequestBuilder.WithAssistantNameItemRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item.WithAssistantNameItemRequestBuilder.WithAssistantNameItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResult> GetAsync(Action<RequestConfiguration<global::Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item.WithAssistantNameItemRequestBuilder.WithAssistantNameItemRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResponse>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResult>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.ListFilesResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Upload a file to the specified assistant.An identifier will be generated. To specify a file identifier or to replace file content, use the upsert endpoint (`PUT /files/{assistant_name}/{assistant_file_id}`).This operation is asynchronous. The response includes an operation ID that can be used to poll for completion via the describe operation endpoint.For guidance and examples, see [Manage files](https://docs.pinecone.io/guides/assistant/manage-files#upload-a-local-file).
@@ -82,10 +82,10 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.OperationModel?> PostAsync(global::Microsoft.Kiota.Abstractions.MultipartBody body, Action<RequestConfiguration<global::Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item.WithAssistantNameItemRequestBuilder.WithAssistantNameItemRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -99,10 +99,10 @@ namespace Soenneker.Pinecone.OpenApiClient.Assistant_data.Files.Item
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.AssistantData202610ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };

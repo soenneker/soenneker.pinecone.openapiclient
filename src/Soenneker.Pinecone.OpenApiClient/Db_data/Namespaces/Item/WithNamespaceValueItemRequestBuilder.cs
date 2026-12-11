@@ -42,40 +42,40 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_data.Namespaces.Item
         /// <summary>
         /// Delete a namespace from a serverless index. Deleting a namespace is irreversible; all data in the namespace is permanently deleted.For guidance and examples, see [Manage namespaces](https://docs.pinecone.io/guides/manage-data/manage-namespaces).**Note:** This operation is not supported for pod-based indexes.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DeleteNamespace200Response"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DeleteNamespace200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DeleteNamespace401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DeleteNamespace401PlainResponseSchemaError">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DeleteNamespace200Response?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DeleteNamespace200Response?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DeleteNamespace200Response> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DeleteNamespace200Response> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DeleteNamespace401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DeleteNamespace401PlainResponseSchemaError.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus.CreateFromDiscriminatorValue },
                 { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DeleteNamespace200Response>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DeleteNamespace200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DeleteNamespace200Response>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DeleteNamespace200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Describe a namespace in a serverless index, including the total number of vectors in the namespace.For guidance and examples, see [Manage namespaces](https://docs.pinecone.io/guides/manage-data/manage-namespaces).**Note:** This operation is not supported for pod-based indexes.
+        /// Describe a namespace in a serverless index, including the total number of vectors in the namespace.The response&apos;s `schema` is the namespace&apos;s metadata allowlist: the fields declared as filterable when the namespace was created, or inherited from the index&apos;s metadata schema. Only those fields are indexed, so filter only on fields listed in `schema`. When `schema` is omitted, metadata fields are indexed automatically from upserted documents. `schema` never includes the index&apos;s vector and full-text search fields. To get those, use [`describe_index`](https://docs.pinecone.io/reference/api/latest/control-plane/describe_index).For guidance and examples, see [Manage namespaces](https://docs.pinecone.io/guides/manage-data/manage-namespaces).**Note:** This operation is not supported for pod-based indexes.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescription"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DescribeNamespace401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DescribeNamespace401PlainResponseSchemaError">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus">When receiving a 4XX or 5XX status code</exception>
@@ -92,7 +92,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_data.Namespaces.Item
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607DescribeNamespace401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610DescribeNamespace401PlainResponseSchemaError.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus.CreateFromDiscriminatorValue },
                 { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.RpcStatus.CreateFromDiscriminatorValue },
@@ -119,7 +119,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_data.Namespaces.Item
             return requestInfo;
         }
         /// <summary>
-        /// Describe a namespace in a serverless index, including the total number of vectors in the namespace.For guidance and examples, see [Manage namespaces](https://docs.pinecone.io/guides/manage-data/manage-namespaces).**Note:** This operation is not supported for pod-based indexes.
+        /// Describe a namespace in a serverless index, including the total number of vectors in the namespace.The response&apos;s `schema` is the namespace&apos;s metadata allowlist: the fields declared as filterable when the namespace was created, or inherited from the index&apos;s metadata schema. Only those fields are indexed, so filter only on fields listed in `schema`. When `schema` is omitted, metadata fields are indexed automatically from upserted documents. `schema` never includes the index&apos;s vector and full-text search fields. To get those, use [`describe_index`](https://docs.pinecone.io/reference/api/latest/control-plane/describe_index).For guidance and examples, see [Manage namespaces](https://docs.pinecone.io/guides/manage-data/manage-namespaces).**Note:** This operation is not supported for pod-based indexes.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

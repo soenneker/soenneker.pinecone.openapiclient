@@ -13,6 +13,9 @@ using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Manifest;
 using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Optimize;
 using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Profile;
 using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Source;
+using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadata;
+using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadataFields;
+using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadataSearch;
 using Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Tasks;
 using System.Collections.Generic;
 using System.IO;
@@ -71,6 +74,21 @@ namespace Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item
         public global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Source.SourceRequestBuilder Source
         {
             get => new global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Source.SourceRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sourceMetadata property</summary>
+        public global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadata.SourceMetadataRequestBuilder SourceMetadata
+        {
+            get => new global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadata.SourceMetadataRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sourceMetadataFields property</summary>
+        public global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadataFields.SourceMetadataFieldsRequestBuilder SourceMetadataFields
+        {
+            get => new global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadataFields.SourceMetadataFieldsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sourceMetadataSearch property</summary>
+        public global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadataSearch.SourceMetadataSearchRequestBuilder SourceMetadataSearch
+        {
+            get => new global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.SourceMetadataSearch.SourceMetadataSearchRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tasks property</summary>
         public global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Tasks.TasksRequestBuilder Tasks

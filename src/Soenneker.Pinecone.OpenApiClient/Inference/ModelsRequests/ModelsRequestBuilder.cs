@@ -35,7 +35,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Inference.ModelsRequests
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/inference/models{?type*,vector_type*}", pathParameters)
+        public ModelsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/inference/models{?modality*,type*,vector_type*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,18 +43,18 @@ namespace Soenneker.Pinecone.OpenApiClient.Inference.ModelsRequests
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/inference/models{?type*,vector_type*}", rawUrl)
+        public ModelsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/inference/models{?modality*,type*,vector_type*}", rawUrl)
         {
         }
         /// <summary>
-        /// List the embedding and reranking models hosted by Pinecone. You can use hosted models for integrated inference in Pinecone operations, such as integrated-embedding fields in a document index, or for standalone embedding and reranking. For more details, see [Vector embedding](https://docs.pinecone.io/guides/index-data/indexing-overview#vector-embedding) and [Rerank results](https://docs.pinecone.io/guides/search/rerank-results).
+        /// List the embedding and reranking models hosted by Pinecone. Use the `type`, `vector_type`, and `modality` query parameters to narrow the list. An unknown query parameter is refused with a `400`.You can use hosted models for integrated inference in Pinecone operations, such as integrated-embedding fields in a document index, or for standalone embedding and reranking. For more details, see [Vector embedding](https://docs.pinecone.io/guides/index-data/indexing-overview#vector-embedding) and [Rerank results](https://docs.pinecone.io/guides/search/rerank-results).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.Inference202607ErrorResponse">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.Inference202607ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.Inference202607ErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.Inference202610ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.Inference202610ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.Inference202610ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoList?> GetAsync(Action<RequestConfiguration<global::Soenneker.Pinecone.OpenApiClient.Inference.ModelsRequests.ModelsRequestBuilder.ModelsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,16 +67,16 @@ namespace Soenneker.Pinecone.OpenApiClient.Inference.ModelsRequests
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.Inference202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.Inference202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.Inference202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.Inference202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.Inference202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.Inference202610ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoList>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List the embedding and reranking models hosted by Pinecone. You can use hosted models for integrated inference in Pinecone operations, such as integrated-embedding fields in a document index, or for standalone embedding and reranking. For more details, see [Vector embedding](https://docs.pinecone.io/guides/index-data/indexing-overview#vector-embedding) and [Rerank results](https://docs.pinecone.io/guides/search/rerank-results).
+        /// List the embedding and reranking models hosted by Pinecone. Use the `type`, `vector_type`, and `modality` query parameters to narrow the list. An unknown query parameter is refused with a `400`.You can use hosted models for integrated inference in Pinecone operations, such as integrated-embedding fields in a document index, or for standalone embedding and reranking. For more details, see [Vector embedding](https://docs.pinecone.io/guides/index-data/indexing-overview#vector-embedding) and [Rerank results](https://docs.pinecone.io/guides/search/rerank-results).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,12 +104,22 @@ namespace Soenneker.Pinecone.OpenApiClient.Inference.ModelsRequests
             return new global::Soenneker.Pinecone.OpenApiClient.Inference.ModelsRequests.ModelsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List the embedding and reranking models hosted by Pinecone. You can use hosted models for integrated inference in Pinecone operations, such as integrated-embedding fields in a document index, or for standalone embedding and reranking. For more details, see [Vector embedding](https://docs.pinecone.io/guides/index-data/indexing-overview#vector-embedding) and [Rerank results](https://docs.pinecone.io/guides/search/rerank-results).
+        /// List the embedding and reranking models hosted by Pinecone. Use the `type`, `vector_type`, and `modality` query parameters to narrow the list. An unknown query parameter is refused with a `400`.You can use hosted models for integrated inference in Pinecone operations, such as integrated-embedding fields in a document index, or for standalone embedding and reranking. For more details, see [Vector embedding](https://docs.pinecone.io/guides/index-data/indexing-overview#vector-embedding) and [Rerank results](https://docs.pinecone.io/guides/search/rerank-results).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ModelsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Filter models by type (&apos;embed&apos; or &apos;rerank&apos;).</summary>
+            /// <summary>Filter models by a kind of input they accept. A model matches when its `modalities` list contains this value. Takes a single value. Combines with the other filters; a model is listed only if it matches all of them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("modality")]
+            public string? Modality { get; set; }
+#nullable restore
+#else
+            [QueryParameter("modality")]
+            public string Modality { get; set; }
+#endif
+            /// <summary>Filter models by type (&apos;embed&apos; or &apos;rerank&apos;). More values may be added.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("type")]
@@ -119,7 +129,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Inference.ModelsRequests
             [QueryParameter("type")]
             public string Type { get; set; }
 #endif
-            /// <summary>Filter embedding models by vector type (&apos;dense&apos; or &apos;sparse&apos;). Only relevant when `type=embed`.</summary>
+            /// <summary>Filter embedding models by vector type (&apos;dense&apos; or &apos;sparse&apos;). Setting it lists only embedding models; combining it with `type=rerank` returns a `400`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("vector_type")]

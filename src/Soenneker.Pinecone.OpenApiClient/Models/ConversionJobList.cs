@@ -20,6 +20,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("data") is null) { _explicitNullValueData = default!; _explicitNullProperties?.Remove("data"); }
             else if (parseNode.GetChildNode("data") is { } nullNodeData && nullNodeData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Data = null;
+            if (parseNode.GetChildNode("incompatible_data") is null) { _explicitNullValueIncompatibleData = default!; _explicitNullProperties?.Remove("incompatible_data"); }
+            else if (parseNode.GetChildNode("incompatible_data") is { } nullNodeIncompatibleData && nullNodeIncompatibleData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncompatibleData = null;
             if (parseNode.GetChildNode("pagination") is null) { _explicitNullValuePagination = default!; _explicitNullProperties?.Remove("pagination"); }
             else if (parseNode.GetChildNode("pagination") is { } nullNodePagination && nullNodePagination.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pagination = null;
         }
@@ -35,6 +37,16 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 #else
         public List<global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobModel> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private List<global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobModel> _explicitNullValueData = default!;
+#endif
+        /// <summary>Conversion jobs that this API version can&apos;t describe, because they use features this API version can&apos;t represent. They still exist but are not included in `data`. Entries are paginated with the items, so a page&apos;s `data` may hold fewer than `limit` items, or none, while `pagination.next` is set. The array is empty when there are none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleConversionJob>? IncompatibleData { get => _explicitNullValueIncompatibleData; set { _explicitNullValueIncompatibleData = value; AdditionalData?.Remove("incompatible_data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incompatible_data"); else _explicitNullProperties?.Remove("incompatible_data"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleConversionJob>? _explicitNullValueIncompatibleData = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleConversionJob> IncompatibleData { get => _explicitNullValueIncompatibleData; set { _explicitNullValueIncompatibleData = value; AdditionalData?.Remove("incompatible_data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incompatible_data"); else _explicitNullProperties?.Remove("incompatible_data"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleConversionJob> _explicitNullValueIncompatibleData = default!;
 #endif
         /// <summary>Cursor envelope for the next page. `null` (or absent) on the final page of results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -72,6 +84,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobModel>(global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobModel.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "incompatible_data", n => { IncompatibleData = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleConversionJob>(global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleConversionJob.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "pagination", n => { Pagination = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobListPagination>(global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobListPagination.CreateFromDiscriminatorValue); } },
             };
         }
@@ -83,6 +96,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobModel>("data", Data);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleConversionJob>("incompatible_data", IncompatibleData);
             writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ConversionJobListPagination>("pagination", Pagination);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

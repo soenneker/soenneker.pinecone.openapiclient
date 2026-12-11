@@ -58,8 +58,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_control.Indexes
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.IndexList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ListIndexes401PlainResponseSchemaError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ListIndexes401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.IndexList?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -72,29 +72,29 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_control.Indexes
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ListIndexes401PlainResponseSchemaError.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ListIndexes401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.IndexList>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.IndexList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a Pinecone index. Define the schema for your index — dense vector, sparse vector, and full-text search fields, and string fields with integrated embedding — and, optionally, the deployment infrastructure (managed serverless or BYOC).The index is a document index, read and written through the Documents API. To enable integrated embedding on a field, declare a `string` field with `embed` (dense) and/or `sparse_embed` (sparse): Pinecone embeds the field&apos;s text when documents are written and the query text when a search scores the field. BYOC indexes cannot declare `embed` or `sparse_embed`.**The index schema cannot be modified after creation.** Field types, dimensions, metrics, embedding models, and text-analysis settings are permanent. Choose your schema carefully before creating an index.To create an index from a backup, use [Create index from backup](https://docs.pinecone.io/reference/api/2026-07/control-plane/create_index_from_backup).For guidance and examples, see [Create an index](https://docs.pinecone.io/guides/index-data/create-an-index).[Create a legacy integrated index](https://docs.pinecone.io/reference/api/2026-07/control-plane/create_index_for_model) creates legacy integrated indexes, which require the legacy Records API.
+        /// Create a Pinecone index. Define the schema for your index — dense vector, sparse vector, and full-text search fields, string fields with integrated embedding, and media fields — and, optionally, the deployment infrastructure (managed serverless or BYOC).The index is a document index, read and written through the Documents API. To enable integrated embedding on a field, declare a `string` field with `embed` (dense) and/or `sparse_embed` (sparse): Pinecone embeds the field&apos;s text when documents are written and the query text when a search scores the field. To search images and PDFs as well as text, declare a `media` field with a multimodal embedding model. BYOC indexes cannot declare `embed`, `sparse_embed` or a `media` field. Media fields aren&apos;t yet available in every region or project; elsewhere, create returns `400`.**The index schema cannot be modified after creation.** Field types, dimensions, metrics, embedding models, and text-analysis settings are permanent. Choose your schema carefully before creating an index.To create an index from a backup, use [Create index from backup](https://docs.pinecone.io/reference/api/2026-10/control-plane/create_index_from_backup).For guidance and examples, see [Create an index](https://docs.pinecone.io/guides/index-data/create-an-index).[Create a legacy integrated index](https://docs.pinecone.io/reference/api/2026-10/control-plane/create_index_for_model) creates legacy integrated indexes, which require the legacy Records API.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.IndexModel"/></returns>
         /// <param name="body">Configuration for a new index.The `schema` field is required and defines the typed fields for the index. The `deployment` field selects infrastructure and defaults to managed (serverless) on AWS `us-east-1` if omitted. The `name` is auto-generated if not provided.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607CreateIndex401PlainResponseSchemaError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 402 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 403 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 404 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 409 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 412 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607CreateIndex422PlainResponseSchemaError">When receiving a 422 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse">When receiving a 500 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610CreateIndex401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 402 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 412 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 422 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.IndexModel?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.CreateIndexRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -108,15 +108,15 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_control.Indexes
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607CreateIndex401PlainResponseSchemaError.CreateFromDiscriminatorValue },
-                { "402", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "409", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "412", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "422", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607CreateIndex422PlainResponseSchemaError.CreateFromDiscriminatorValue },
-                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610CreateIndex401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "402", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "412", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Pinecone.OpenApiClient.Models.DbControl202610ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
@@ -142,7 +142,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_control.Indexes
             return requestInfo;
         }
         /// <summary>
-        /// Create a Pinecone index. Define the schema for your index — dense vector, sparse vector, and full-text search fields, and string fields with integrated embedding — and, optionally, the deployment infrastructure (managed serverless or BYOC).The index is a document index, read and written through the Documents API. To enable integrated embedding on a field, declare a `string` field with `embed` (dense) and/or `sparse_embed` (sparse): Pinecone embeds the field&apos;s text when documents are written and the query text when a search scores the field. BYOC indexes cannot declare `embed` or `sparse_embed`.**The index schema cannot be modified after creation.** Field types, dimensions, metrics, embedding models, and text-analysis settings are permanent. Choose your schema carefully before creating an index.To create an index from a backup, use [Create index from backup](https://docs.pinecone.io/reference/api/2026-07/control-plane/create_index_from_backup).For guidance and examples, see [Create an index](https://docs.pinecone.io/guides/index-data/create-an-index).[Create a legacy integrated index](https://docs.pinecone.io/reference/api/2026-07/control-plane/create_index_for_model) creates legacy integrated indexes, which require the legacy Records API.
+        /// Create a Pinecone index. Define the schema for your index — dense vector, sparse vector, and full-text search fields, string fields with integrated embedding, and media fields — and, optionally, the deployment infrastructure (managed serverless or BYOC).The index is a document index, read and written through the Documents API. To enable integrated embedding on a field, declare a `string` field with `embed` (dense) and/or `sparse_embed` (sparse): Pinecone embeds the field&apos;s text when documents are written and the query text when a search scores the field. To search images and PDFs as well as text, declare a `media` field with a multimodal embedding model. BYOC indexes cannot declare `embed`, `sparse_embed` or a `media` field. Media fields aren&apos;t yet available in every region or project; elsewhere, create returns `400`.**The index schema cannot be modified after creation.** Field types, dimensions, metrics, embedding models, and text-analysis settings are permanent. Choose your schema carefully before creating an index.To create an index from a backup, use [Create index from backup](https://docs.pinecone.io/reference/api/2026-10/control-plane/create_index_from_backup).For guidance and examples, see [Create an index](https://docs.pinecone.io/guides/index-data/create-an-index).[Create a legacy integrated index](https://docs.pinecone.io/reference/api/2026-10/control-plane/create_index_for_model) creates legacy integrated indexes, which require the legacy Records API.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Configuration for a new index.The `schema` field is required and defines the typed fields for the index. The `deployment` field selects infrastructure and defaults to managed (serverless) on AWS `us-east-1` if omitted. The `name` is auto-generated if not provided.</param>

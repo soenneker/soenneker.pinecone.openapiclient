@@ -20,8 +20,12 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("egress_bytes") is null) { _explicitNullValueEgressBytes = default!; _explicitNullProperties?.Remove("egress_bytes"); }
             else if (parseNode.GetChildNode("egress_bytes") is { } nullNodeEgressBytes && nullNodeEgressBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EgressBytes = null;
+            if (parseNode.GetChildNode("embed_media") is null) { _explicitNullValueEmbedMedia = default!; _explicitNullProperties?.Remove("embed_media"); }
+            else if (parseNode.GetChildNode("embed_media") is { } nullNodeEmbedMedia && nullNodeEmbedMedia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmbedMedia = null;
             if (parseNode.GetChildNode("embed_total_tokens") is null) { _explicitNullValueEmbedTotalTokens = default!; _explicitNullProperties?.Remove("embed_total_tokens"); }
             else if (parseNode.GetChildNode("embed_total_tokens") is { } nullNodeEmbedTotalTokens && nullNodeEmbedTotalTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmbedTotalTokens = null;
+            if (parseNode.GetChildNode("model_transfer_bytes") is null) { _explicitNullValueModelTransferBytes = default!; _explicitNullProperties?.Remove("model_transfer_bytes"); }
+            else if (parseNode.GetChildNode("model_transfer_bytes") is { } nullNodeModelTransferBytes && nullNodeModelTransferBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModelTransferBytes = null;
             if (parseNode.GetChildNode("read_units") is null) { _explicitNullValueReadUnits = default!; _explicitNullProperties?.Remove("read_units"); }
             else if (parseNode.GetChildNode("read_units") is { } nullNodeReadUnits && nullNodeReadUnits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReadUnits = null;
         }
@@ -31,9 +35,22 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <summary>The billed egress for this response, in bytes. Measured on the encoded response payload.</summary>
         public long? EgressBytes { get => _explicitNullValueEgressBytes; set { _explicitNullValueEgressBytes = value; AdditionalData?.Remove("egress_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("egress_bytes"); else _explicitNullProperties?.Remove("egress_bytes"); } }
         private long? _explicitNullValueEgressBytes = default!;
-        /// <summary>The number of tokens Pinecone embedded for the query text of an `embed` or `sparse_embed` scoring method. Present only when the search embedded query text.</summary>
+        /// <summary>The files the model embedded for the query, as a count per unit, such as `images`. Each model reports its own units, and more may be added: ignore units you don&apos;t recognize. Empty when the query held no file. Present only on an index with a `media` field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchUsageEmbedMediaProperty? EmbedMedia { get => _explicitNullValueEmbedMedia; set { _explicitNullValueEmbedMedia = value; AdditionalData?.Remove("embed_media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("embed_media"); else _explicitNullProperties?.Remove("embed_media"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchUsageEmbedMediaProperty? _explicitNullValueEmbedMedia = default!;
+#nullable restore
+#else
+        public global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchUsageEmbedMediaProperty EmbedMedia { get => _explicitNullValueEmbedMedia; set { _explicitNullValueEmbedMedia = value; AdditionalData?.Remove("embed_media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("embed_media"); else _explicitNullProperties?.Remove("embed_media"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchUsageEmbedMediaProperty _explicitNullValueEmbedMedia = default!;
+#endif
+        /// <summary>The number of tokens Pinecone embedded for the query text of an `embed` or `sparse_embed` scoring method. Present when the search embedded query text, and on every search of an index with a `media` field, where it is `0` when the search embedded no text.</summary>
         public int? EmbedTotalTokens { get => _explicitNullValueEmbedTotalTokens; set { _explicitNullValueEmbedTotalTokens = value; AdditionalData?.Remove("embed_total_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("embed_total_tokens"); else _explicitNullProperties?.Remove("embed_total_tokens"); } }
         private int? _explicitNullValueEmbedTotalTokens = default!;
+        /// <summary>The bytes of the query&apos;s files sent to the embedding model, as decoded from base64. `0` when the query held no file. Present only on an index with a `media` field.</summary>
+        public long? ModelTransferBytes { get => _explicitNullValueModelTransferBytes; set { _explicitNullValueModelTransferBytes = value; AdditionalData?.Remove("model_transfer_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model_transfer_bytes"); else _explicitNullProperties?.Remove("model_transfer_bytes"); } }
+        private long? _explicitNullValueModelTransferBytes = default!;
         /// <summary>The number of read units consumed by this operation.</summary>
         public int? ReadUnits { get => _explicitNullValueReadUnits; set { _explicitNullValueReadUnits = value; AdditionalData?.Remove("read_units"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("read_units"); else _explicitNullProperties?.Remove("read_units"); } }
         private int? _explicitNullValueReadUnits = default!;
@@ -60,10 +77,12 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "egress_bytes", n => { EgressBytes = n.GetLongValue(); } },
+                { "embed_media", n => { EmbedMedia = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchUsageEmbedMediaProperty>(global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchUsageEmbedMediaProperty.CreateFromDiscriminatorValue); } },
                 { "embed_total_tokens", n => { EmbedTotalTokens = n.GetIntValue(); } },
+                { "model_transfer_bytes", n => { ModelTransferBytes = n.GetLongValue(); } },
                 { "read_units", n => { ReadUnits = n.GetIntValue(); } },
             };
         }
@@ -75,7 +94,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteLongValue("egress_bytes", EgressBytes);
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchUsageEmbedMediaProperty>("embed_media", EmbedMedia);
             writer.WriteIntValue("embed_total_tokens", EmbedTotalTokens);
+            writer.WriteLongValue("model_transfer_bytes", ModelTransferBytes);
             writer.WriteIntValue("read_units", ReadUnits);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

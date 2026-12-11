@@ -32,15 +32,15 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A list of all indexed metatadata fields in the namespace</summary>
+        /// <summary>The metadata fields indexed automatically in a namespace without a `schema`, when Pinecone tracks them to enforce the limit on automatically indexed fields. Omitted for namespaces with a `schema`, and may be omitted otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescriptionIndexedFields? IndexedFields { get => _explicitNullValueIndexedFields; set { _explicitNullValueIndexedFields = value; AdditionalData?.Remove("indexed_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("indexed_fields"); else _explicitNullProperties?.Remove("indexed_fields"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescriptionIndexedFields? _explicitNullValueIndexedFields = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceIndexedFields? IndexedFields { get => _explicitNullValueIndexedFields; set { _explicitNullValueIndexedFields = value; AdditionalData?.Remove("indexed_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("indexed_fields"); else _explicitNullProperties?.Remove("indexed_fields"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceIndexedFields? _explicitNullValueIndexedFields = default!;
 #nullable restore
 #else
-        public global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescriptionIndexedFields IndexedFields { get => _explicitNullValueIndexedFields; set { _explicitNullValueIndexedFields = value; AdditionalData?.Remove("indexed_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("indexed_fields"); else _explicitNullProperties?.Remove("indexed_fields"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescriptionIndexedFields _explicitNullValueIndexedFields = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceIndexedFields IndexedFields { get => _explicitNullValueIndexedFields; set { _explicitNullValueIndexedFields = value; AdditionalData?.Remove("indexed_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("indexed_fields"); else _explicitNullProperties?.Remove("indexed_fields"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceIndexedFields _explicitNullValueIndexedFields = default!;
 #endif
         /// <summary>The name of the namespace.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -62,15 +62,15 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string RecordCount { get => _explicitNullValueRecordCount; set { _explicitNullValueRecordCount = value; AdditionalData?.Remove("record_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("record_count"); else _explicitNullProperties?.Remove("record_count"); } }
         private string _explicitNullValueRecordCount = default!;
 #endif
-        /// <summary>Schema for the behavior of Pinecone&apos;s internal metadata index. By default, all metadata is indexed; when `schema` is present, only fields which are present in the `fields` object with a `filterable: true` are indexed. Note that `filterable: false` is not currently supported.</summary>
+        /// <summary>The metadata fields indexed for filtering. Only the fields listed in `fields` are indexed. New properties may be added; clients should ignore properties they don&apos;t recognize.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607MetadataSchema? Schema { get => _explicitNullValueSchema; set { _explicitNullValueSchema = value; AdditionalData?.Remove("schema"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema"); else _explicitNullProperties?.Remove("schema"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607MetadataSchema? _explicitNullValueSchema = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.MetadataSchemaResponse? Schema { get => _explicitNullValueSchema; set { _explicitNullValueSchema = value; AdditionalData?.Remove("schema"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema"); else _explicitNullProperties?.Remove("schema"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.MetadataSchemaResponse? _explicitNullValueSchema = default!;
 #nullable restore
 #else
-        public global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607MetadataSchema Schema { get => _explicitNullValueSchema; set { _explicitNullValueSchema = value; AdditionalData?.Remove("schema"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema"); else _explicitNullProperties?.Remove("schema"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607MetadataSchema _explicitNullValueSchema = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.MetadataSchemaResponse Schema { get => _explicitNullValueSchema; set { _explicitNullValueSchema = value; AdditionalData?.Remove("schema"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schema"); else _explicitNullProperties?.Remove("schema"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.MetadataSchemaResponse _explicitNullValueSchema = default!;
 #endif
         /// <summary>The total size of the namespace&apos;s data, in bytes, as a 64-bit integer serialized as a decimal string. Approximate: data written before size tracking reads as 0, and recently deleted data may still be counted; compaction converges the value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -107,10 +107,10 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(5)
             {
-                { "indexed_fields", n => { IndexedFields = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescriptionIndexedFields>(global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescriptionIndexedFields.CreateFromDiscriminatorValue); } },
+                { "indexed_fields", n => { IndexedFields = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceIndexedFields>(global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceIndexedFields.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "record_count", n => { RecordCount = n.GetStringValue(); } },
-                { "schema", n => { Schema = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607MetadataSchema>(global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607MetadataSchema.CreateFromDiscriminatorValue); } },
+                { "schema", n => { Schema = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.MetadataSchemaResponse>(global::Soenneker.Pinecone.OpenApiClient.Models.MetadataSchemaResponse.CreateFromDiscriminatorValue); } },
                 { "size_bytes", n => { SizeBytes = n.GetStringValue(); } },
             };
         }
@@ -121,10 +121,10 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceDescriptionIndexedFields>("indexed_fields", IndexedFields);
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NamespaceIndexedFields>("indexed_fields", IndexedFields);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("record_count", RecordCount);
-            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607MetadataSchema>("schema", Schema);
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.MetadataSchemaResponse>("schema", Schema);
             writer.WriteStringValue("size_bytes", SizeBytes);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

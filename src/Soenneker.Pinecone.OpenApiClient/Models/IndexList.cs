@@ -18,12 +18,24 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("incompatible_indexes") is null) { _explicitNullValueIncompatibleIndexes = default!; _explicitNullProperties?.Remove("incompatible_indexes"); }
+            else if (parseNode.GetChildNode("incompatible_indexes") is { } nullNodeIncompatibleIndexes && nullNodeIncompatibleIndexes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncompatibleIndexes = null;
             if (parseNode.GetChildNode("indexes") is null) { _explicitNullValueIndexes = default!; _explicitNullProperties?.Remove("indexes"); }
             else if (parseNode.GetChildNode("indexes") is { } nullNodeIndexes && nullNodeIndexes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Indexes = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Indexes in the project that this API version can&apos;t describe, because they use features this API version can&apos;t represent. They still exist but are not included in `indexes`. The array is empty when there are none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleIndex>? IncompatibleIndexes { get => _explicitNullValueIncompatibleIndexes; set { _explicitNullValueIncompatibleIndexes = value; AdditionalData?.Remove("incompatible_indexes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incompatible_indexes"); else _explicitNullProperties?.Remove("incompatible_indexes"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleIndex>? _explicitNullValueIncompatibleIndexes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleIndex> IncompatibleIndexes { get => _explicitNullValueIncompatibleIndexes; set { _explicitNullValueIncompatibleIndexes = value; AdditionalData?.Remove("incompatible_indexes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incompatible_indexes"); else _explicitNullProperties?.Remove("incompatible_indexes"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleIndex> _explicitNullValueIncompatibleIndexes = default!;
+#endif
         /// <summary>List of indexes in the project</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,6 +71,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "incompatible_indexes", n => { IncompatibleIndexes = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleIndex>(global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleIndex.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "indexes", n => { Indexes = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IndexModel>(global::Soenneker.Pinecone.OpenApiClient.Models.IndexModel.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -69,6 +82,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleIndex>("incompatible_indexes", IncompatibleIndexes);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IndexModel>("indexes", Indexes);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

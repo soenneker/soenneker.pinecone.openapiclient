@@ -38,25 +38,25 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The allowed parameter values when the type is &apos;one_of&apos;.</summary>
+        /// <summary>The allowed parameter values when the type is &apos;one_of&apos;. Each value is a string or an integer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values>? AllowedValues { get => _explicitNullValueAllowedValues; set { _explicitNullValueAllowedValues = value; AdditionalData?.Remove("allowed_values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_values"); else _explicitNullProperties?.Remove("allowed_values"); } }
-        private List<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values>? _explicitNullValueAllowedValues = default!;
+        public UntypedNode? AllowedValues { get => _explicitNullValueAllowedValues; set { _explicitNullValueAllowedValues = value; AdditionalData?.Remove("allowed_values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_values"); else _explicitNullProperties?.Remove("allowed_values"); } }
+        private UntypedNode? _explicitNullValueAllowedValues = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values> AllowedValues { get => _explicitNullValueAllowedValues; set { _explicitNullValueAllowedValues = value; AdditionalData?.Remove("allowed_values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_values"); else _explicitNullProperties?.Remove("allowed_values"); } }
-        private List<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values> _explicitNullValueAllowedValues = default!;
+        public UntypedNode AllowedValues { get => _explicitNullValueAllowedValues; set { _explicitNullValueAllowedValues = value; AdditionalData?.Remove("allowed_values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowed_values"); else _explicitNullProperties?.Remove("allowed_values"); } }
+        private UntypedNode _explicitNullValueAllowedValues = default!;
 #endif
-        /// <summary>The default value for the parameter when a parameter is optional.</summary>
+        /// <summary>The default value for the parameter when a parameter is optional. A string, integer, number, or boolean.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameterDefault? Default { get => _explicitNullValueDefault; set { _explicitNullValueDefault = value; AdditionalData?.Remove("default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default"); else _explicitNullProperties?.Remove("default"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameterDefault? _explicitNullValueDefault = default!;
+        public UntypedNode? Default { get => _explicitNullValueDefault; set { _explicitNullValueDefault = value; AdditionalData?.Remove("default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default"); else _explicitNullProperties?.Remove("default"); } }
+        private UntypedNode? _explicitNullValueDefault = default!;
 #nullable restore
 #else
-        public global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameterDefault Default { get => _explicitNullValueDefault; set { _explicitNullValueDefault = value; AdditionalData?.Remove("default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default"); else _explicitNullProperties?.Remove("default"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameterDefault _explicitNullValueDefault = default!;
+        public UntypedNode Default { get => _explicitNullValueDefault; set { _explicitNullValueDefault = value; AdditionalData?.Remove("default"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("default"); else _explicitNullProperties?.Remove("default"); } }
+        private UntypedNode _explicitNullValueDefault = default!;
 #endif
         /// <summary>The maximum allowed value (inclusive) when the type is &apos;numeric_range&apos;.</summary>
         public double? Max { get => _explicitNullValueMax; set { _explicitNullValueMax = value; AdditionalData?.Remove("max"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max"); else _explicitNullProperties?.Remove("max"); } }
@@ -77,7 +77,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <summary>Whether the parameter is required (true) or optional (false).</summary>
         public bool? Required { get => _explicitNullValueRequired; set { _explicitNullValueRequired = value; AdditionalData?.Remove("required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required"); else _explicitNullProperties?.Remove("required"); } }
         private bool? _explicitNullValueRequired = default!;
-        /// <summary>The parameter type e.g. &apos;one_of&apos;, &apos;numeric_range&apos;, or &apos;any&apos;.If the type is &apos;one_of&apos;, then &apos;allowed_values&apos; will be set, and the value specified must be one of the allowed values. &apos;one_of&apos; is only compatible with value_type &apos;string&apos; or &apos;integer&apos;.If &apos;numeric_range&apos;, then &apos;min&apos; and &apos;max&apos; will be set, then the value specified must adhere to the value_type and must fall within the `[min, max]` range (inclusive).If &apos;any&apos; then any value is allowed, as long as it adheres to the value_type.</summary>
+        /// <summary>The parameter type e.g. &apos;one_of&apos;, &apos;numeric_range&apos;, or &apos;any&apos;.If the type is &apos;one_of&apos;, then &apos;allowed_values&apos; will be set, and the value specified must be one of the allowed values. &apos;one_of&apos; is only compatible with value_type &apos;string&apos; or &apos;integer&apos;.If &apos;numeric_range&apos;, then &apos;min&apos; and &apos;max&apos; will be set, then the value specified must adhere to the value_type and must fall within the `[min, max]` range (inclusive).If &apos;any&apos; then any value is allowed, as long as it adheres to the value_type.Clients should accept values not listed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
@@ -87,7 +87,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private string _explicitNullValueType = default!;
 #endif
-        /// <summary>The type of value the parameter accepts, e.g. &apos;string&apos;, &apos;integer&apos;, &apos;float&apos;, or &apos;boolean&apos;.</summary>
+        /// <summary>The type of value the parameter accepts: &apos;string&apos;, &apos;integer&apos;, or &apos;boolean&apos;. Clients should accept values not listed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ValueType { get => _explicitNullValueValueType; set { _explicitNullValueValueType = value; AdditionalData?.Remove("value_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value_type"); else _explicitNullProperties?.Remove("value_type"); } }
@@ -122,8 +122,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(8)
             {
-                { "allowed_values", n => { AllowedValues = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values>(global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "default", n => { Default = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameterDefault>(global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameterDefault.CreateFromDiscriminatorValue); } },
+                { "allowed_values", n => { AllowedValues = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "default", n => { Default = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "max", n => { Max = n.GetDoubleValue(); } },
                 { "min", n => { Min = n.GetDoubleValue(); } },
                 { "parameter", n => { Parameter = n.GetStringValue(); } },
@@ -139,8 +139,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values>("allowed_values", AllowedValues);
-            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameterDefault>("default", Default);
+            writer.WriteObjectValue<UntypedNode>("allowed_values", AllowedValues);
+            writer.WriteObjectValue<UntypedNode>("default", Default);
             writer.WriteDoubleValue("max", Max);
             writer.WriteDoubleValue("min", Min);
             writer.WriteStringValue("parameter", Parameter);
@@ -149,75 +149,6 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
             writer.WriteStringValue("value_type", ValueType);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
-        }
-        /// <summary>
-        /// Composed type wrapper for classes <see cref="int"/>, <see cref="string"/>
-        /// </summary>
-        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-        public partial class ModelInfoSupportedParameter_allowed_values : IComposedTypeWrapper, IParsable
-        {
-            /// <summary>Composed type representation for type <see cref="int"/></summary>
-            public int? Integer { get; set; }
-            /// <summary>Composed type representation for type <see cref="string"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            public string? String { get; set; }
-#nullable restore
-#else
-            public string String { get; set; }
-#endif
-            /// <summary>
-            /// Creates a new instance of the appropriate class based on discriminator value
-            /// </summary>
-            /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values"/></returns>
-            /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-            public static global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values CreateFromDiscriminatorValue(IParseNode parseNode)
-            {
-            // A null union input must not initialize an object branch.
-            if (global::System.Object.ReferenceEquals(parseNode, null)) throw new global::System.ArgumentNullException(nameof(parseNode));
-            if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) return new global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values();
-
-                if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-                var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-                var result = new global::Soenneker.Pinecone.OpenApiClient.Models.ModelInfoSupportedParameter.ModelInfoSupportedParameter_allowed_values();
-                if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedInteger && parseNode.GetIntValue() is int integerValue)
-                {
-                    result.Integer = integerValue;
-                }
-                else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedString && parseNode.GetStringValue() is string stringValue)
-                {
-                    result.String = stringValue;
-                }
-                return result;
-            }
-            /// <summary>
-            /// The deserialization information for the current model
-            /// </summary>
-            /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-            public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
-            {
-                return new Dictionary<string, Action<IParseNode>>();
-            }
-            /// <summary>
-            /// Serializes information the current object
-            /// </summary>
-            /// <param name="writer">Serialization writer to use to serialize this model</param>
-            public virtual void Serialize(ISerializationWriter writer)
-            {
-            // Empty composed wrappers serialize as JSON null.
-            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (Integer == null && String == null) { writer.WriteNullValue(null); return; }
-
-                if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-                if(Integer != null)
-                {
-                    writer.WriteIntValue(null, Integer);
-                }
-                else if(String != null)
-                {
-                    writer.WriteStringValue(null, String);
-                }
-            }
         }
     }
 }

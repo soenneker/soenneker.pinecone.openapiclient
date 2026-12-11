@@ -79,7 +79,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.CostUsageExports
             return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.CostUsageExportList>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.CostUsageExportList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Start an asynchronous export of an organization&apos;s cost usage data. Only one export can run at a time and only a limited number of exports can be triggered per hour. The generated file is kept for two days.
+        /// Start an asynchronous export of an organization&apos;s cost usage data. Only one export can run at a time and only a limited number of exports can be triggered per hour. The generated file is kept for two days.To see what the exported files look like, download the [sample CSV](https://docs.pinecone.io/admin/billing/cost-usage-export-sample.csv). For a walkthrough, see [Download a usage report](https://docs.pinecone.io/admin/billing/download-usage-report).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.CostUsageExport"/></returns>
         /// <param name="body">The window of usage to cover, given as a half-open range of UTC calendar days.</param>
@@ -89,6 +89,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.CostUsageExports
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse">When receiving a 4XX status code</exception>
         /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
@@ -109,6 +110,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.CostUsageExports
                 { "401", global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Pinecone.OpenApiClient.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -136,7 +138,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.CostUsageExports
             return requestInfo;
         }
         /// <summary>
-        /// Start an asynchronous export of an organization&apos;s cost usage data. Only one export can run at a time and only a limited number of exports can be triggered per hour. The generated file is kept for two days.
+        /// Start an asynchronous export of an organization&apos;s cost usage data. Only one export can run at a time and only a limited number of exports can be triggered per hour. The generated file is kept for two days.To see what the exported files look like, download the [sample CSV](https://docs.pinecone.io/admin/billing/cost-usage-export-sample.csv). For a walkthrough, see [Download a usage report](https://docs.pinecone.io/admin/billing/download-usage-report).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The window of usage to cover, given as a half-open range of UTC calendar days.</param>
@@ -175,7 +177,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.CostUsageExports
             /// <summary>The number of results to return per page. When omitted, the server defaults to 100. Out-of-range values return `400 OUT_OF_RANGE`.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Cursor from `pagination.next` of a prior response. Must be reused with the same query context (path parameters, filters, and `limit`).</summary>
+            /// <summary>Cursor from `pagination.next` of a prior response. Must be reused with the same query context (path parameters, filters, and `limit`). `pagination_token` is accepted as another name for this parameter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("paginationToken")]

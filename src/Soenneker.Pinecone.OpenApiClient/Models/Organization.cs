@@ -57,7 +57,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The current payment status of the organization.</summary>
+        /// <summary>The current payment status of the organization.Possible values: `active`, `payment_pending`, `past_due`, `restricted`, `suspended`, `deactivated`, or `trial_expired`. Clients should accept values not listed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PaymentStatus { get => _explicitNullValuePaymentStatus; set { _explicitNullValuePaymentStatus = value; AdditionalData?.Remove("payment_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payment_status"); else _explicitNullProperties?.Remove("payment_status"); } }
@@ -67,7 +67,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string PaymentStatus { get => _explicitNullValuePaymentStatus; set { _explicitNullValuePaymentStatus = value; AdditionalData?.Remove("payment_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payment_status"); else _explicitNullProperties?.Remove("payment_status"); } }
         private string _explicitNullValuePaymentStatus = default!;
 #endif
-        /// <summary>The current plan the organization is on.</summary>
+        /// <summary>The current plan the organization is on.Possible values: `free`, `builder`, `standard`, `standard_trial`, `enterprise`, `enterprise_trial`, `dedicated`, or `internal`. Clients should accept values not listed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Plan { get => _explicitNullValuePlan; set { _explicitNullValuePlan = value; AdditionalData?.Remove("plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plan"); else _explicitNullProperties?.Remove("plan"); } }
@@ -77,7 +77,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string Plan { get => _explicitNullValuePlan; set { _explicitNullValuePlan = value; AdditionalData?.Remove("plan"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plan"); else _explicitNullProperties?.Remove("plan"); } }
         private string _explicitNullValuePlan = default!;
 #endif
-        /// <summary>The support tier of the organization.</summary>
+        /// <summary>The support tier of the organization.Possible values: `free`, `developer`, `pro`, `enterprise`, `premium`, or `internal`. Clients should accept values not listed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SupportTier { get => _explicitNullValueSupportTier; set { _explicitNullValueSupportTier = value; AdditionalData?.Remove("support_tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("support_tier"); else _explicitNullProperties?.Remove("support_tier"); } }

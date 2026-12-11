@@ -28,7 +28,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Document for reranking</summary>
+        /// <summary>The document from the request, returned when `return_documents` is `true`. It carries the request document&apos;s keys, and its values can be of any JSON type. Some models remove control characters from the string values of `rank_fields` before ranking, and return those values without them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Pinecone.OpenApiClient.Models.RankedDocumentDocument? Document { get => _explicitNullValueDocument; set { _explicitNullValueDocument = value; AdditionalData?.Remove("document"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("document"); else _explicitNullProperties?.Remove("document"); } }

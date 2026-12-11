@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// Score by dense vector similarity to `query`, which Pinecone embeds with the model and read parameters of the named field&apos;s `embed` configuration. Set `parameters` to override the field&apos;s read parameters for this search. Name exactly one `string` field that declares `embed`, with `fields` or `field`. `values` and `sparse_values` are rejected.
+    /// Score by dense vector similarity to `query`, which Pinecone embeds with the model and read parameters of the named field&apos;s `embed` configuration. Set `parameters` to override the field&apos;s read parameters for this search. Name exactly one `string` field that declares `embed`, or one `media` field, with `fields` or `field`. `values` and `sparse_values` are rejected.For a `string` field, `query` is text. Leading and trailing whitespace is trimmed; a query that is empty after trimming is rejected. At most 10,000 bytes.For a `media` field, `query` is a `MediaValue` with at most 10,000 bytes of text.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DocumentScoringMethodEmbedScoring : global::Soenneker.Pinecone.OpenApiClient.Models.DocumentScoringMethod, IParsable
@@ -19,6 +19,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("alias") is null) { _explicitNullValueAlias = default!; _explicitNullProperties?.Remove("alias"); }
+            else if (parseNode.GetChildNode("alias") is { } nullNodeAlias && nullNodeAlias.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Alias = null;
             if (parseNode.GetChildNode("field") is null) { _explicitNullValueField = default!; _explicitNullProperties?.Remove("field"); }
             else if (parseNode.GetChildNode("field") is { } nullNodeField && nullNodeField.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Field = null;
             if (parseNode.GetChildNode("fields") is null) { _explicitNullValueFields = default!; _explicitNullProperties?.Remove("fields"); }
@@ -29,6 +31,16 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
             else if (parseNode.GetChildNode("query") is { } nullNodeQuery && nullNodeQuery.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Query = null;
         }
 
+        /// <summary>A name for this clause, used as its key in `fusion.clauses`. Set `alias` on every clause in `score_by` or on none, and give each clause a different alias; a partial set, a duplicate, or an alias that is empty or only whitespace is rejected with `400`. Without `fusion`, `alias` is accepted only when `score_by` has one clause.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Alias { get => _explicitNullValueAlias; set { _explicitNullValueAlias = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alias"); else _explicitNullProperties?.Remove("alias"); } }
+        private string? _explicitNullValueAlias = default!;
+#nullable restore
+#else
+        public string Alias { get => _explicitNullValueAlias; set { _explicitNullValueAlias = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alias"); else _explicitNullProperties?.Remove("alias"); } }
+        private string _explicitNullValueAlias = default!;
+#endif
         /// <summary>The one-field form of `fields`. Provide `field` or `fields` (one is required, not both).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -39,7 +51,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string Field { get => _explicitNullValueField; set { _explicitNullValueField = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
         private string _explicitNullValueField = default!;
 #endif
-        /// <summary>The `string` field that declares `embed`, as a one-element array. Provide `fields` or `field` (one is required, not both).</summary>
+        /// <summary>The `string` field that declares `embed`, or the `media` field, as a one-element array. Provide `fields` or `field` (one is required, not both).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
@@ -59,15 +71,15 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public global::Soenneker.Pinecone.OpenApiClient.Models.EmbedScoringParametersProperty Parameters { get => _explicitNullValueParameters; set { _explicitNullValueParameters = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parameters"); else _explicitNullProperties?.Remove("parameters"); } }
         private global::Soenneker.Pinecone.OpenApiClient.Models.EmbedScoringParametersProperty _explicitNullValueParameters = default!;
 #endif
-        /// <summary>The text to embed and score against. Leading and trailing whitespace is trimmed; a query that is empty after trimming is rejected. At most 10,000 bytes.</summary>
+        /// <summary>The value of a `media` field, or the query of an `embed` scoring method on one. One of: **text**, a string; **one part**, an object with `type`; or **a list of parts**, in order (each item an object; no bare strings).A part is `{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;...&quot;}` or `{&quot;type&quot;: &quot;file&quot;, &quot;mime_type&quot;: &quot;image/jpeg&quot;, &quot;data&quot;: &quot;...&quot;}`, where `data` is the file&apos;s bytes as base64 or a base64 data URL. Pinecone embeds every part, in order, into one vector.Each file is at most 10 MB. The model sets the other limits. `gemini-embedding-2` reads JPEG, PNG and PDF; takes up to 6 images or one PDF per value, not both; takes images up to 16 megapixels (4 in a query) and 24 megapixels per value; embeds the first 6 pages of a PDF; and takes 8,192 tokens per value, files included. Text beyond that is cut from the end, or refused when `truncate` is `NONE`.Fetch and search return the value as written, with each file as `{&quot;type&quot;: &quot;file&quot;, &quot;mime_type&quot;: &quot;...&quot;, &quot;sha256&quot;: &quot;...&quot;}`. File bytes aren&apos;t stored, so a value read back can&apos;t be written back.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Query { get => _explicitNullValueQuery; set { _explicitNullValueQuery = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query"); else _explicitNullProperties?.Remove("query"); } }
-        private string? _explicitNullValueQuery = default!;
+        public UntypedNode? Query { get => _explicitNullValueQuery; set { _explicitNullValueQuery = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query"); else _explicitNullProperties?.Remove("query"); } }
+        private UntypedNode? _explicitNullValueQuery = default!;
 #nullable restore
 #else
-        public string Query { get => _explicitNullValueQuery; set { _explicitNullValueQuery = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query"); else _explicitNullProperties?.Remove("query"); } }
-        private string _explicitNullValueQuery = default!;
+        public UntypedNode Query { get => _explicitNullValueQuery; set { _explicitNullValueQuery = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("query"); else _explicitNullProperties?.Remove("query"); } }
+        private UntypedNode _explicitNullValueQuery = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -87,10 +99,11 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "alias", n => { Alias = n.GetStringValue(); } },
                 { "field", n => { Field = n.GetStringValue(); } },
                 { "fields", n => { Fields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "parameters", n => { Parameters = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.EmbedScoringParametersProperty>(global::Soenneker.Pinecone.OpenApiClient.Models.EmbedScoringParametersProperty.CreateFromDiscriminatorValue); } },
-                { "query", n => { Query = n.GetStringValue(); } },
+                { "query", n => { Query = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -101,10 +114,11 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteStringValue("alias", Alias);
             writer.WriteStringValue("field", Field);
             writer.WriteCollectionOfPrimitiveValues<string>("fields", Fields);
             writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.EmbedScoringParametersProperty>("parameters", Parameters);
-            writer.WriteStringValue("query", Query);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<UntypedNode>("query", Query);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

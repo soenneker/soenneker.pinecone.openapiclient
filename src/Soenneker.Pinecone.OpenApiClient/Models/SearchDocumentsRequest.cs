@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// The request for the `search_documents` operation.
+    /// The request for the `search_documents` operation. A `null` value for `fusion` or a scoring clause&apos;s `alias` is treated as omission.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SearchDocumentsRequest : IAdditionalDataHolder, IParsable
@@ -20,6 +20,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("filter") is null) { _explicitNullValueFilter = default!; _explicitNullProperties?.Remove("filter"); }
             else if (parseNode.GetChildNode("filter") is { } nullNodeFilter && nullNodeFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filter = null;
+            if (parseNode.GetChildNode("fusion") is null) { _explicitNullValueFusion = default!; _explicitNullProperties?.Remove("fusion"); }
+            else if (parseNode.GetChildNode("fusion") is { } nullNodeFusion && nullNodeFusion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fusion = null;
             if (parseNode.GetChildNode("include_fields") is null) { _explicitNullValueIncludeFields = default!; _explicitNullProperties?.Remove("include_fields"); }
             else if (parseNode.GetChildNode("include_fields") is { } nullNodeIncludeFields && nullNodeIncludeFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeFields = null;
             if (parseNode.GetChildNode("score_by") is null) { _explicitNullValueScoreBy = default!; _explicitNullProperties?.Remove("score_by"); }
@@ -40,6 +42,16 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequestFilterProperty Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
         private global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequestFilterProperty _explicitNullValueFilter = default!;
 #endif
+        /// <summary>How a search combines the rankings of several `score_by` clauses. Each clause ranks documents on its own, and the fused ranking orders documents by the sum, over the clauses that returned them, of `weight / (rank_constant + rank)`, where `rank` is the document&apos;s 1-based position in that clause&apos;s ranking. A document&apos;s `_score` is that sum.`fusion` needs at least 2 `score_by` clauses and, unless Pinecone Support has raised the limit for the index, at most 3; other counts are rejected with `400`.Unknown properties are rejected with `400`. For optional properties (`rank_constant`, `window`, and `clauses`), `null` is treated as omission.A valid fused search returns `412` where rank fusion is disabled. Request validation can return `400` before the availability check. When retrying with several `text` or `query_string` clauses, remove `fusion` and all clause aliases.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchFusion? Fusion { get => _explicitNullValueFusion; set { _explicitNullValueFusion = value; AdditionalData?.Remove("fusion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fusion"); else _explicitNullProperties?.Remove("fusion"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchFusion? _explicitNullValueFusion = default!;
+#nullable restore
+#else
+        public global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchFusion Fusion { get => _explicitNullValueFusion; set { _explicitNullValueFusion = value; AdditionalData?.Remove("fusion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fusion"); else _explicitNullProperties?.Remove("fusion"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchFusion _explicitNullValueFusion = default!;
+#endif
         /// <summary>The document fields to return on each match alongside `_id` and `_score`. When omitted or empty, no fields are returned. Pass `[&quot;*&quot;]` to return every field. A name the schema doesn&apos;t declare is read as a metadata key, and returns nothing for documents without that key.Naming a field whose schema sets `store_text: false` is rejected with `400`, since its text is not stored; `[&quot;*&quot;]` leaves such fields out.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,7 +62,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public List<string> IncludeFields { get => _explicitNullValueIncludeFields; set { _explicitNullValueIncludeFields = value; AdditionalData?.Remove("include_fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_fields"); else _explicitNullProperties?.Remove("include_fields"); } }
         private List<string> _explicitNullValueIncludeFields = default!;
 #endif
-        /// <summary>The scoring clauses used to rank documents.One clause of any type is always valid. Several clauses can be combined only when every clause is `text` or `query_string`, and the server combines them into one ranking. A `dense_vector`, `sparse_vector`, `embed`, or `sparse_embed` clause must be the only clause.</summary>
+        /// <summary>The scoring clauses used to rank documents.One clause of any type is always valid. Without `fusion`, several clauses can be combined only when every clause is `text` or `query_string`, and their scores are summed into one ranking; a `dense_vector`, `sparse_vector`, `embed`, or `sparse_embed` clause combined with any other clause is rejected with `400`. With `fusion`, clauses of any types are ranked separately and their rankings are fused; `fusion` takes at least 2 clauses and, unless Pinecone Support has raised the limit for the index, at most 3.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentScoringMethod>? ScoreBy { get => _explicitNullValueScoreBy; set { _explicitNullValueScoreBy = value; AdditionalData?.Remove("score_by"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("score_by"); else _explicitNullProperties?.Remove("score_by"); } }
@@ -86,9 +98,10 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "filter", n => { Filter = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequestFilterProperty>(global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequestFilterProperty.CreateFromDiscriminatorValue); } },
+                { "fusion", n => { Fusion = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchFusion>(global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchFusion.CreateFromDiscriminatorValue); } },
                 { "include_fields", n => { IncludeFields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "score_by", n => { ScoreBy = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentScoringMethod>(global::Soenneker.Pinecone.OpenApiClient.Models.DocumentScoringMethod.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "top_k", n => { TopK = n.GetIntValue(); } },
@@ -102,6 +115,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequestFilterProperty>("filter", Filter);
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchFusion>("fusion", Fusion);
             writer.WriteCollectionOfPrimitiveValues<string>("include_fields", IncludeFields);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentScoringMethod>("score_by", ScoreBy);
             writer.WriteIntValue("top_k", TopK);

@@ -34,39 +34,43 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_data.Namespaces.Item.Documents.Sea
         {
         }
         /// <summary>
-        /// Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to query text that Pinecone embeds with a field&apos;s own model).Returns the top-k most similar documents along with their scores and requested fields.
+        /// Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to a query that Pinecone embeds with a field&apos;s own model).On a `media` field, an `embed` scoring method&apos;s query can be text, a file such as an image or a PDF, or a list of text and files, embedded into one vector.Returns the top-k most similar documents along with their scores and requested fields.To combine clauses of different types, such as a `text` clause and an `embed` clause, set `fusion` to fuse their rankings. A valid fused search returns `412` where rank fusion is disabled. Request validation can return `400` before the availability check.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResponse"/></returns>
-        /// <param name="body">The request for the `search_documents` operation.</param>
+        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResult"/></returns>
+        /// <param name="body">The request for the `search_documents` operation. A `null` value for `fusion` or a scoring clause&apos;s `alias` is treated as omission.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607SearchDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 4XX or 5XX status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610SearchDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 412 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 429 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResponse?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResult?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResponse> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResult> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607SearchDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
-                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610SearchDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "412", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResponse>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResult>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.SearchDocumentsResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to query text that Pinecone embeds with a field&apos;s own model).Returns the top-k most similar documents along with their scores and requested fields.
+        /// Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to a query that Pinecone embeds with a field&apos;s own model).On a `media` field, an `embed` scoring method&apos;s query can be text, a file such as an image or a PDF, or a list of text and files, embedded into one vector.Returns the top-k most similar documents along with their scores and requested fields.To combine clauses of different types, such as a `text` clause and an `embed` clause, set `fusion` to fuse their rankings. A valid fused search returns `412` where rank fusion is disabled. Request validation can return `400` before the availability check.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request for the `search_documents` operation.</param>
+        /// <param name="body">The request for the `search_documents` operation. A `null` value for `fusion` or a scoring clause&apos;s `alias` is treated as omission.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

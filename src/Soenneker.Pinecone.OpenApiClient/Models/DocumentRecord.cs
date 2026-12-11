@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// A document: an `_id` plus field values. Fields in the index schema are validated against it, and other fields are stored as metadata and indexed for filtering. Each document, and each request, is at most 2 MB.
+    /// A document: an `_id` plus field values. Fields in the index schema are validated against it, and other fields are stored as metadata and indexed for filtering. Each document is at most 2 MB, not counting the bytes of files in a `media` value. Each request is at most 2 MB, or 16 MiB, files included as base64, on an index with a `media` field. A larger request returns `413`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DocumentRecord : IAdditionalDataHolder, IParsable

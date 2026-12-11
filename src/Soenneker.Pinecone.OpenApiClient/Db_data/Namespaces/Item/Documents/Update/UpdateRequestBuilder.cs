@@ -34,38 +34,40 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_data.Namespaces.Item.Documents.Upd
         {
         }
         /// <summary>
-        /// Update documents in a namespace, either by ID with `documents` or in bulk with `filter`. You can&apos;t use both in one request.- `documents`: Each entry is identified by `_id`. Fields you set get new values, fields listed in `_remove_fields` are removed, and other fields don&apos;t change.- `filter`: Applies `set_fields` and/or `remove_fields` to every matching document. It can change only metadata fields. The response reports `matched_records`.Setting a field that declares `embed` or `sparse_embed` re-embeds its text. Every request that does this is metered, including retries, and the response reports the tokens used in `usage.embed_total_tokens`. An update to an `_id` that doesn&apos;t exist has no effect, but any text it sets is still embedded and metered. An index that embeds a field accepts at most 96 documents per request.
+        /// Update documents in a namespace, either by ID with `documents` or in bulk with `filter`. You can&apos;t use both in one request.- `documents`: Each entry is identified by `_id`. Fields you set get new values, fields listed in `_remove_fields` are removed, and other fields don&apos;t change.- `filter`: Applies `set_fields` and/or `remove_fields` to every matching document. It can change only metadata fields. The response reports `matched_records`.Setting a field that declares `embed` or `sparse_embed` re-embeds its text. Setting a `media` field replaces and re-embeds its whole value; it can&apos;t be removed or set with `filter`. Every request that embeds is metered, including retries, and reports what it embedded in `usage`. An update to an `_id` that doesn&apos;t exist has no effect, but is still embedded and metered. A request that embeds text takes at most 96 documents; one that sets a `media` field takes one.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResult"/></returns>
         /// <param name="body">Set either `documents` or `filter`. A `filter` needs a non-empty `set_fields` or `remove_fields`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607UpdateDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 412 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 4XX or 5XX status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610UpdateDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 412 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 429 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResponse?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResult?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResponse> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResult> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607UpdateDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
-                { "412", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610UpdateDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "412", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResponse>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResult>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.UpdateDocumentsResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update documents in a namespace, either by ID with `documents` or in bulk with `filter`. You can&apos;t use both in one request.- `documents`: Each entry is identified by `_id`. Fields you set get new values, fields listed in `_remove_fields` are removed, and other fields don&apos;t change.- `filter`: Applies `set_fields` and/or `remove_fields` to every matching document. It can change only metadata fields. The response reports `matched_records`.Setting a field that declares `embed` or `sparse_embed` re-embeds its text. Every request that does this is metered, including retries, and the response reports the tokens used in `usage.embed_total_tokens`. An update to an `_id` that doesn&apos;t exist has no effect, but any text it sets is still embedded and metered. An index that embeds a field accepts at most 96 documents per request.
+        /// Update documents in a namespace, either by ID with `documents` or in bulk with `filter`. You can&apos;t use both in one request.- `documents`: Each entry is identified by `_id`. Fields you set get new values, fields listed in `_remove_fields` are removed, and other fields don&apos;t change.- `filter`: Applies `set_fields` and/or `remove_fields` to every matching document. It can change only metadata fields. The response reports `matched_records`.Setting a field that declares `embed` or `sparse_embed` re-embeds its text. Setting a `media` field replaces and re-embeds its whole value; it can&apos;t be removed or set with `filter`. Every request that embeds is metered, including retries, and reports what it embedded in `usage`. An update to an `_id` that doesn&apos;t exist has no effect, but is still embedded and metered. A request that embeds text takes at most 96 documents; one that sets a `media` field takes one.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Set either `documents` or `filter`. A `filter` needs a non-empty `set_fields` or `remove_fields`.</param>

@@ -34,7 +34,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.ServiceAccounts.Item.Rota
         {
         }
         /// <summary>
-        /// Rotate a service account&apos;s OAuth client secret; the previous secret and its tokens are revoked within seconds and the new secret is returned only once.
+        /// Rotate a service account&apos;s OAuth client secret. The previous secret stops working immediately, and the new secret is returned only once. Access tokens already issued with the previous secret stay valid until they expire.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ServiceAccountWithSecret"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,7 +66,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.ServiceAccounts.Item.Rota
             return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.ServiceAccountWithSecret>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.ServiceAccountWithSecret.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Rotate a service account&apos;s OAuth client secret; the previous secret and its tokens are revoked within seconds and the new secret is returned only once.
+        /// Rotate a service account&apos;s OAuth client secret. The previous secret stops working immediately, and the new secret is returned only once. Access tokens already issued with the previous secret stay valid until they expire.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

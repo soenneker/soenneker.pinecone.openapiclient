@@ -34,38 +34,40 @@ namespace Soenneker.Pinecone.OpenApiClient.Db_data.Namespaces.Item.Documents.Ups
         {
         }
         /// <summary>
-        /// Upsert documents into a namespace. Each document needs an `_id` and at least one field from the index schema. Fields not in the schema are stored as metadata and indexed for filtering.For a `string` field that declares `embed` or `sparse_embed`, send the text and Pinecone generates the vectors. A field with `embed` is required on every document. An index that embeds a field accepts at most 96 documents per request.Every request that embeds text is metered, including retries, and the response reports the tokens used in `usage.embed_total_tokens`. If embedding fails, nothing in the request is written.Documents with the same `_id` in one request are each written and billed, and the last one wins.
+        /// Upsert documents into a namespace. Each document needs an `_id` and at least one field from the index schema. Fields not in the schema are stored as metadata and indexed for filtering.For a `string` field that declares `embed` or `sparse_embed`, send the text and Pinecone generates the vectors. For a `media` field, send text, a file, or a list of text and files, and Pinecone embeds the whole value into one vector (see `MediaValue`). The `media` field, and each field that declares `embed`, is required on every document. An upsert to an index with a `media` field takes one document; otherwise a request that embeds text takes at most 96.Every request that embeds text is metered, including retries, and the response reports the tokens used in `usage.embed_total_tokens`. On an index with a `media` field, `usage` also reports `embed_media` and `model_transfer_bytes`. If embedding fails, nothing in the request is written.Documents with the same `_id` in one request are each written and billed, and the last one wins.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResult"/></returns>
         /// <param name="body">The request for the `upsert_documents` operation.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 400 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607UpsertDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 409 status code</exception>
-        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse">When receiving a 4XX or 5XX status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610UpsertDocuments401PlainResponseSchemaError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 429 status code</exception>
+        /// <exception cref="global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResponse?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResult?> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResponse> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResult> PostAsync(global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
-                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607UpsertDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
-                { "409", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
-                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202607ErrorResponse.CreateFromDiscriminatorValue },
+                { "400", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610UpsertDocuments401PlainResponseSchemaError.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "429", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
+                { "XXX", global::Soenneker.Pinecone.OpenApiClient.Models.DbData202610ErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResponse>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResult>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.UpsertDocumentsResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Upsert documents into a namespace. Each document needs an `_id` and at least one field from the index schema. Fields not in the schema are stored as metadata and indexed for filtering.For a `string` field that declares `embed` or `sparse_embed`, send the text and Pinecone generates the vectors. A field with `embed` is required on every document. An index that embeds a field accepts at most 96 documents per request.Every request that embeds text is metered, including retries, and the response reports the tokens used in `usage.embed_total_tokens`. If embedding fails, nothing in the request is written.Documents with the same `_id` in one request are each written and billed, and the last one wins.
+        /// Upsert documents into a namespace. Each document needs an `_id` and at least one field from the index schema. Fields not in the schema are stored as metadata and indexed for filtering.For a `string` field that declares `embed` or `sparse_embed`, send the text and Pinecone generates the vectors. For a `media` field, send text, a file, or a list of text and files, and Pinecone embeds the whole value into one vector (see `MediaValue`). The `media` field, and each field that declares `embed`, is required on every document. An upsert to an index with a `media` field takes one document; otherwise a request that embeds text takes at most 96.Every request that embeds text is metered, including retries, and the response reports the tokens used in `usage.embed_total_tokens`. On an index with a `media` field, `usage` also reports `embed_media` and `model_transfer_bytes`. If embedding fails, nothing in the request is written.Documents with the same `_id` in one request are each written and billed, and the last one wins.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request for the `upsert_documents` operation.</param>

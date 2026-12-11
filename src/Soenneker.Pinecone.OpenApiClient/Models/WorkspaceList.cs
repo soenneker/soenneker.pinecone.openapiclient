@@ -29,12 +29,12 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <summary>Pagination information. Present only when more results are available; absent on the final page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202607PaginationResponse? Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202607PaginationResponse? _explicitNullValuePagination = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202610PaginationResponse? Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202610PaginationResponse? _explicitNullValuePagination = default!;
 #nullable restore
 #else
-        public global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202607PaginationResponse Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
-        private global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202607PaginationResponse _explicitNullValuePagination = default!;
+        public global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202610PaginationResponse Pagination { get => _explicitNullValuePagination; set { _explicitNullValuePagination = value; AdditionalData?.Remove("pagination"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pagination"); else _explicitNullProperties?.Remove("pagination"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202610PaginationResponse _explicitNullValuePagination = default!;
 #endif
         /// <summary>List of workspaces in the project</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,7 +71,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "pagination", n => { Pagination = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202607PaginationResponse>(global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202607PaginationResponse.CreateFromDiscriminatorValue); } },
+                { "pagination", n => { Pagination = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202610PaginationResponse>(global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202610PaginationResponse.CreateFromDiscriminatorValue); } },
                 { "workspaces", n => { Workspaces = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.WorkspaceModel>(global::Soenneker.Pinecone.OpenApiClient.Models.WorkspaceModel.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -82,7 +82,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202607PaginationResponse>("pagination", Pagination);
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.NexusControl202610PaginationResponse>("pagination", Pagination);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.WorkspaceModel>("workspaces", Workspaces);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

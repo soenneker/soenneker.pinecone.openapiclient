@@ -8,32 +8,87 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.DenseEmbedding"/>, <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.SparseEmbedding"/>
+    /// The embedding of a single input. `vector_type` identifies the kind of embedding and decides which of the other properties are present:- `dense`: Carries `values`.- `sparse`: Carries `sparse_values` and `sparse_indices`, and `sparse_tokens` when the request sets the `return_tokens` parameter.Every embedding in a response has the same `vector_type`. New vector types and new properties may be added. Clients should accept a `vector_type` not listed here, and ignore properties they don&apos;t recognize.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class Embedding : IComposedTypeWrapper, IParsable
-    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
-        // Preserve ambiguous union payloads without inventing a discriminator.
-        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
-        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
-        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+    public partial class Embedding : IAdditionalDataHolder, IParsable
+    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
+        // Track explicitly assigned nulls separately from absent properties.
+        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.DenseEmbedding"/></summary>
+        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
+        {
+            if (parseNode.GetChildNode("sparse_indices") is null) { _explicitNullValueSparseIndices = default!; _explicitNullProperties?.Remove("sparse_indices"); }
+            else if (parseNode.GetChildNode("sparse_indices") is { } nullNodeSparseIndices && nullNodeSparseIndices.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SparseIndices = null;
+            if (parseNode.GetChildNode("sparse_tokens") is null) { _explicitNullValueSparseTokens = default!; _explicitNullProperties?.Remove("sparse_tokens"); }
+            else if (parseNode.GetChildNode("sparse_tokens") is { } nullNodeSparseTokens && nullNodeSparseTokens.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SparseTokens = null;
+            if (parseNode.GetChildNode("sparse_values") is null) { _explicitNullValueSparseValues = default!; _explicitNullProperties?.Remove("sparse_values"); }
+            else if (parseNode.GetChildNode("sparse_values") is { } nullNodeSparseValues && nullNodeSparseValues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SparseValues = null;
+            if (parseNode.GetChildNode("values") is null) { _explicitNullValueValues = default!; _explicitNullProperties?.Remove("values"); }
+            else if (parseNode.GetChildNode("values") is { } nullNodeValues && nullNodeValues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Values = null;
+            if (parseNode.GetChildNode("vector_type") is null) { _explicitNullValueVectorType = default!; _explicitNullProperties?.Remove("vector_type"); }
+            else if (parseNode.GetChildNode("vector_type") is { } nullNodeVectorType && nullNodeVectorType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VectorType = null;
+        }
+
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The sparse embedding indices. Present when `vector_type` is `sparse`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Pinecone.OpenApiClient.Models.DenseEmbedding? DenseEmbedding { get; set; }
+        public List<long?>? SparseIndices { get => _explicitNullValueSparseIndices; set { _explicitNullValueSparseIndices = value; AdditionalData?.Remove("sparse_indices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sparse_indices"); else _explicitNullProperties?.Remove("sparse_indices"); } }
+        private List<long?>? _explicitNullValueSparseIndices = default!;
 #nullable restore
 #else
-        public global::Soenneker.Pinecone.OpenApiClient.Models.DenseEmbedding DenseEmbedding { get; set; }
+        public List<long?> SparseIndices { get => _explicitNullValueSparseIndices; set { _explicitNullValueSparseIndices = value; AdditionalData?.Remove("sparse_indices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sparse_indices"); else _explicitNullProperties?.Remove("sparse_indices"); } }
+        private List<long?> _explicitNullValueSparseIndices = default!;
 #endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.SparseEmbedding"/></summary>
+        /// <summary>The normalized tokens used to create the sparse embedding. Present when `vector_type` is `sparse` and the request sets the `return_tokens` parameter to `true`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Pinecone.OpenApiClient.Models.SparseEmbedding? SparseEmbedding { get; set; }
+        public List<string>? SparseTokens { get => _explicitNullValueSparseTokens; set { _explicitNullValueSparseTokens = value; AdditionalData?.Remove("sparse_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sparse_tokens"); else _explicitNullProperties?.Remove("sparse_tokens"); } }
+        private List<string>? _explicitNullValueSparseTokens = default!;
 #nullable restore
 #else
-        public global::Soenneker.Pinecone.OpenApiClient.Models.SparseEmbedding SparseEmbedding { get; set; }
+        public List<string> SparseTokens { get => _explicitNullValueSparseTokens; set { _explicitNullValueSparseTokens = value; AdditionalData?.Remove("sparse_tokens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sparse_tokens"); else _explicitNullProperties?.Remove("sparse_tokens"); } }
+        private List<string> _explicitNullValueSparseTokens = default!;
 #endif
+        /// <summary>The sparse embedding values. Present when `vector_type` is `sparse`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<float?>? SparseValues { get => _explicitNullValueSparseValues; set { _explicitNullValueSparseValues = value; AdditionalData?.Remove("sparse_values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sparse_values"); else _explicitNullProperties?.Remove("sparse_values"); } }
+        private List<float?>? _explicitNullValueSparseValues = default!;
+#nullable restore
+#else
+        public List<float?> SparseValues { get => _explicitNullValueSparseValues; set { _explicitNullValueSparseValues = value; AdditionalData?.Remove("sparse_values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sparse_values"); else _explicitNullProperties?.Remove("sparse_values"); } }
+        private List<float?> _explicitNullValueSparseValues = default!;
+#endif
+        /// <summary>The dense embedding values. Present when `vector_type` is `dense`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<float?>? Values { get => _explicitNullValueValues; set { _explicitNullValueValues = value; AdditionalData?.Remove("values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("values"); else _explicitNullProperties?.Remove("values"); } }
+        private List<float?>? _explicitNullValueValues = default!;
+#nullable restore
+#else
+        public List<float?> Values { get => _explicitNullValueValues; set { _explicitNullValueValues = value; AdditionalData?.Remove("values"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("values"); else _explicitNullProperties?.Remove("values"); } }
+        private List<float?> _explicitNullValueValues = default!;
+#endif
+        /// <summary>The kind of embedding: `dense` or `sparse`. Clients should accept values not listed here.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? VectorType { get => _explicitNullValueVectorType; set { _explicitNullValueVectorType = value; AdditionalData?.Remove("vector_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vector_type"); else _explicitNullProperties?.Remove("vector_type"); } }
+        private string? _explicitNullValueVectorType = default!;
+#nullable restore
+#else
+        public string VectorType { get => _explicitNullValueVectorType; set { _explicitNullValueVectorType = value; AdditionalData?.Remove("vector_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vector_type"); else _explicitNullProperties?.Remove("vector_type"); } }
+        private string _explicitNullValueVectorType = default!;
+#endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.Embedding"/> and sets the default values.
+        /// </summary>
+        public Embedding()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -42,29 +97,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public static global::Soenneker.Pinecone.OpenApiClient.Models.Embedding CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::Soenneker.Pinecone.OpenApiClient.Models.Embedding();
-            if("DenseEmbedding".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("SparseEmbedding".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            
-            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema1480(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3591(unionPayload) } : null;
-            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
-            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
-            int matchingUnionBranches = 0;
-            if (matchesUnionBranch0 != false) matchingUnionBranches++;
-            if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.DenseEmbedding == null && result.SparseEmbedding == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.DenseEmbedding = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Pinecone.OpenApiClient.Models.DenseEmbedding(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.SparseEmbedding = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Pinecone.OpenApiClient.Models.SparseEmbedding(), parseNode);
-            if (result.DenseEmbedding == null && result.SparseEmbedding == null) result.UnrecognizedValue = unionPayload;
-return result;
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Pinecone.OpenApiClient.Models.Embedding(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -72,17 +105,14 @@ return result;
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
-
-            if(DenseEmbedding != null)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
-                return DenseEmbedding.GetFieldDeserializers();
-            }
-            else if(SparseEmbedding != null)
-            {
-                return SparseEmbedding.GetFieldDeserializers();
-            }
-            return new Dictionary<string, Action<IParseNode>>();
+                { "sparse_indices", n => { SparseIndices = n.GetCollectionOfPrimitiveValues<long?>()?.AsList(); } },
+                { "sparse_tokens", n => { SparseTokens = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "sparse_values", n => { SparseValues = n.GetCollectionOfPrimitiveValues<float?>()?.AsList(); } },
+                { "values", n => { Values = n.GetCollectionOfPrimitiveValues<float?>()?.AsList(); } },
+                { "vector_type", n => { VectorType = n.GetStringValue(); } },
+            };
         }
         /// <summary>
         /// Serializes information the current object
@@ -90,25 +120,14 @@ return result;
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
-            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (DenseEmbedding == null && SparseEmbedding == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
-            int selectedUnionBranches = 0;
-            if (DenseEmbedding != null) selectedUnionBranches++;
-            if (SparseEmbedding != null) selectedUnionBranches++;
-            if (DenseEmbedding != null && selectedUnionBranches == 1) { if (DenseEmbedding is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, DenseEmbedding); return; }
-            if (SparseEmbedding != null && selectedUnionBranches == 1) { if (SparseEmbedding is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SparseEmbedding); return; }
-
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(DenseEmbedding != null)
-            {
-                if (DenseEmbedding is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.DenseEmbedding>(null, DenseEmbedding);
-            }
-            else if(SparseEmbedding != null)
-            {
-                if (SparseEmbedding is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.SparseEmbedding>(null, SparseEmbedding);
-            }
+            writer.WriteCollectionOfPrimitiveValues<long?>("sparse_indices", SparseIndices);
+            writer.WriteCollectionOfPrimitiveValues<string>("sparse_tokens", SparseTokens);
+            writer.WriteCollectionOfPrimitiveValues<float?>("sparse_values", SparseValues);
+            writer.WriteCollectionOfPrimitiveValues<float?>("values", Values);
+            writer.WriteStringValue("vector_type", VectorType);
+            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// The fields the index searches over: dense vectors, sparse vectors, and string fields searched by full-text search or by embeddings Pinecone derives from their text.An index has one dense vector slot and one sparse vector slot: at most one field can be a `dense_vector` field or declare `embed`, and at most one can be a `sparse_vector` field or declare `sparse_embed`. Metadata isn&apos;t declared in the schema; it&apos;s indexed automatically from the documents you upsert.
+    /// The fields the index searches over: dense vectors, sparse vectors, string fields searched by full-text search or by embeddings Pinecone derives from their text, and a media field whose text and files Pinecone embeds.An index has one dense vector slot and one sparse vector slot: at most one field can be a `dense_vector` field, a `media` field, or a field that declares `embed`, and at most one can be a `sparse_vector` field or declare `sparse_embed`. Metadata isn&apos;t declared in the schema; it&apos;s indexed automatically from the documents you upsert.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateIndexSchema : IAdditionalDataHolder, IParsable

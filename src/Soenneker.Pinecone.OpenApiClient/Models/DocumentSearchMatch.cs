@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// A document match returned from a search operation, including the document ID, similarity score, and selected fields.
+    /// A document match returned from a search operation, including the document ID, similarity score, and selected fields. A `media` field&apos;s value is returned as described in `MediaValue`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DocumentSearchMatch : IAdditionalDataHolder, IParsable
@@ -36,7 +36,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("_id"); else _explicitNullProperties?.Remove("_id"); } }
         private string _explicitNullValueId = default!;
 #endif
-        /// <summary>The similarity score of the matched document. `null` when the score is not a finite number, which can happen for dense vectors of very large magnitude.</summary>
+        /// <summary>The similarity score of the matched document. In a search with `fusion`, the fused score described in `fusion`. `null` when the score is not a finite number, which can happen for dense vectors of very large magnitude.</summary>
         public float? Score { get => _explicitNullValueScore; set { _explicitNullValueScore = value; AdditionalData?.Remove("_score"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("_score"); else _explicitNullProperties?.Remove("_score"); } }
         private float? _explicitNullValueScore = default!;
         /// <summary>

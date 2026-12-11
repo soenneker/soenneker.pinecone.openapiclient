@@ -125,7 +125,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Admin.Admin.Users
             /// <summary>The number of results to return per page. When omitted, the server defaults to 100. Out-of-range values return `400 OUT_OF_RANGE`.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Cursor from `pagination.next` of a prior response. Must be reused with the same query context (path parameters, filters, and `limit`).</summary>
+            /// <summary>Cursor from `pagination.next` of a prior response. Must be reused with the same query context (path parameters, filters, and `limit`). `pagination_token` is accepted as another name for this parameter.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("paginationToken")]

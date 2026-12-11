@@ -34,7 +34,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Import.Uploa
         {
         }
         /// <summary>
-        /// One file per request, max 2 GiB; archives (`.zip`, `.tar`, `.tar.gz`, `.tgz`) are expanded by the import runtime. Stages the source without indexing it — curate explicitly before querying.
+        /// One file per request, max 2 GiB; archives (`.zip`, `.tar`, `.tar.gz`, `.tgz`) are expanded by the import runtime. Stages the source without indexing it — curate explicitly before querying. A `metadata` part sets the file&apos;s metadata.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.WorkflowTriggerResponse"/></returns>
         /// <param name="body">The file to stage. One per request.</param>
@@ -61,7 +61,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Import.Uploa
             return await RequestAdapter.SendAsync<global::Soenneker.Pinecone.OpenApiClient.Models.WorkflowTriggerResponse>(requestInfo, global::Soenneker.Pinecone.OpenApiClient.Models.WorkflowTriggerResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// One file per request, max 2 GiB; archives (`.zip`, `.tar`, `.tar.gz`, `.tgz`) are expanded by the import runtime. Stages the source without indexing it — curate explicitly before querying.
+        /// One file per request, max 2 GiB; archives (`.zip`, `.tar`, `.tar.gz`, `.tgz`) are expanded by the import runtime. Stages the source without indexing it — curate explicitly before querying. A `metadata` part sets the file&apos;s metadata.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The file to stage. One per request.</param>
@@ -92,7 +92,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Import.Uploa
             return new global::Soenneker.Pinecone.OpenApiClient.Nexus_data.Contexts.Item.Import.Upload.UploadRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// One file per request, max 2 GiB; archives (`.zip`, `.tar`, `.tar.gz`, `.tgz`) are expanded by the import runtime. Stages the source without indexing it — curate explicitly before querying.
+        /// One file per request, max 2 GiB; archives (`.zip`, `.tar`, `.tar.gz`, `.tgz`) are expanded by the import runtime. Stages the source without indexing it — curate explicitly before querying. A `metadata` part sets the file&apos;s metadata.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class UploadRequestBuilderPostQueryParameters 

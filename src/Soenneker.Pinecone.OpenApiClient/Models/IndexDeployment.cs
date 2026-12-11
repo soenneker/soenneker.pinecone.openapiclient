@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// The deployment configuration of a Pinecone index. The `deployment_type` field indicates which infrastructure model the index uses.- `pod`: Dedicated pod-based infrastructure. Suitable for workloads that require predictable performance.- `managed`: Serverless infrastructure managed by Pinecone, including full-text search indexes. Scales automatically; billed per usage.- `byoc`: Bring-your-own-compute. Runs in customer-managed infrastructure.
+    /// The deployment configuration of a Pinecone index. `deployment_type` identifies the infrastructure model and decides which of the other properties are present:- `pod`: Dedicated pod-based infrastructure. Suitable for workloads that require predictable performance. Carries `environment`, `pod_type`, `replicas`, and `shards`.- `managed`: Serverless infrastructure managed by Pinecone, including full-text search indexes. Scales automatically; billed per usage. Carries `cloud` and `region`, and may carry `environment`.- `byoc`: Bring-your-own-compute. Runs in customer-managed infrastructure. Carries `environment`.New deployment types and new properties may be added. Clients should accept a `deployment_type` not listed here, and ignore properties they don&apos;t recognize.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class IndexDeployment : IAdditionalDataHolder, IParsable
@@ -18,13 +18,35 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("cloud") is null) { _explicitNullValueCloud = default!; _explicitNullProperties?.Remove("cloud"); }
+            else if (parseNode.GetChildNode("cloud") is { } nullNodeCloud && nullNodeCloud.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cloud = null;
             if (parseNode.GetChildNode("deployment_type") is null) { _explicitNullValueDeploymentType = default!; _explicitNullProperties?.Remove("deployment_type"); }
             else if (parseNode.GetChildNode("deployment_type") is { } nullNodeDeploymentType && nullNodeDeploymentType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeploymentType = null;
+            if (parseNode.GetChildNode("environment") is null) { _explicitNullValueEnvironment = default!; _explicitNullProperties?.Remove("environment"); }
+            else if (parseNode.GetChildNode("environment") is { } nullNodeEnvironment && nullNodeEnvironment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Environment = null;
+            if (parseNode.GetChildNode("pod_type") is null) { _explicitNullValuePodType = default!; _explicitNullProperties?.Remove("pod_type"); }
+            else if (parseNode.GetChildNode("pod_type") is { } nullNodePodType && nullNodePodType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PodType = null;
+            if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
+            else if (parseNode.GetChildNode("region") is { } nullNodeRegion && nullNodeRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Region = null;
+            if (parseNode.GetChildNode("replicas") is null) { _explicitNullValueReplicas = default!; _explicitNullProperties?.Remove("replicas"); }
+            else if (parseNode.GetChildNode("replicas") is { } nullNodeReplicas && nullNodeReplicas.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Replicas = null;
+            if (parseNode.GetChildNode("shards") is null) { _explicitNullValueShards = default!; _explicitNullProperties?.Remove("shards"); }
+            else if (parseNode.GetChildNode("shards") is { } nullNodeShards && nullNodeShards.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Shards = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The deployment_type property</summary>
+        /// <summary>The public cloud where the index is hosted. Present on `managed` deployments.Possible values: `gcp`, `aws`, or `azure`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Cloud { get => _explicitNullValueCloud; set { _explicitNullValueCloud = value; AdditionalData?.Remove("cloud"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cloud"); else _explicitNullProperties?.Remove("cloud"); } }
+        private string? _explicitNullValueCloud = default!;
+#nullable restore
+#else
+        public string Cloud { get => _explicitNullValueCloud; set { _explicitNullValueCloud = value; AdditionalData?.Remove("cloud"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cloud"); else _explicitNullProperties?.Remove("cloud"); } }
+        private string _explicitNullValueCloud = default!;
+#endif
+        /// <summary>The infrastructure model of the index: `pod`, `managed`, or `byoc`. Clients should accept values not listed here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DeploymentType { get => _explicitNullValueDeploymentType; set { _explicitNullValueDeploymentType = value; AdditionalData?.Remove("deployment_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployment_type"); else _explicitNullProperties?.Remove("deployment_type"); } }
@@ -34,6 +56,42 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string DeploymentType { get => _explicitNullValueDeploymentType; set { _explicitNullValueDeploymentType = value; AdditionalData?.Remove("deployment_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deployment_type"); else _explicitNullProperties?.Remove("deployment_type"); } }
         private string _explicitNullValueDeploymentType = default!;
 #endif
+        /// <summary>The Pinecone environment hosting the index. Present on `pod` and `byoc` deployments; may be present on `managed` deployments.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Environment { get => _explicitNullValueEnvironment; set { _explicitNullValueEnvironment = value; AdditionalData?.Remove("environment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment"); else _explicitNullProperties?.Remove("environment"); } }
+        private string? _explicitNullValueEnvironment = default!;
+#nullable restore
+#else
+        public string Environment { get => _explicitNullValueEnvironment; set { _explicitNullValueEnvironment = value; AdditionalData?.Remove("environment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment"); else _explicitNullProperties?.Remove("environment"); } }
+        private string _explicitNullValueEnvironment = default!;
+#endif
+        /// <summary>The type of pod. One of `s1`, `p1`, or `p2` appended with `.` and one of `x1`, `x2`, `x4`, or `x8`. Present on `pod` deployments.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PodType { get => _explicitNullValuePodType; set { _explicitNullValuePodType = value; AdditionalData?.Remove("pod_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pod_type"); else _explicitNullProperties?.Remove("pod_type"); } }
+        private string? _explicitNullValuePodType = default!;
+#nullable restore
+#else
+        public string PodType { get => _explicitNullValuePodType; set { _explicitNullValuePodType = value; AdditionalData?.Remove("pod_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pod_type"); else _explicitNullProperties?.Remove("pod_type"); } }
+        private string _explicitNullValuePodType = default!;
+#endif
+        /// <summary>The region where the index is hosted. Present on `managed` deployments.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
+        private string? _explicitNullValueRegion = default!;
+#nullable restore
+#else
+        public string Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
+        private string _explicitNullValueRegion = default!;
+#endif
+        /// <summary>The number of replicas. Replicas duplicate your index to provide higher availability and throughput. Present on `pod` deployments.</summary>
+        public int? Replicas { get => _explicitNullValueReplicas; set { _explicitNullValueReplicas = value; AdditionalData?.Remove("replicas"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replicas"); else _explicitNullProperties?.Remove("replicas"); } }
+        private int? _explicitNullValueReplicas = default!;
+        /// <summary>The number of shards. Shards split your data across multiple pods so you can fit more data into an index. Present on `pod` deployments.</summary>
+        public int? Shards { get => _explicitNullValueShards; set { _explicitNullValueShards = value; AdditionalData?.Remove("shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shards"); else _explicitNullProperties?.Remove("shards"); } }
+        private int? _explicitNullValueShards = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.IndexDeployment"/> and sets the default values.
         /// </summary>
@@ -49,14 +107,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public static global::Soenneker.Pinecone.OpenApiClient.Models.IndexDeployment CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("deployment_type")?.GetStringValue();
-            return mappingValue switch
-            {
-                "byoc" => new global::Soenneker.Pinecone.OpenApiClient.Models.IndexDeploymentByocDeployment(),
-                "managed" => new global::Soenneker.Pinecone.OpenApiClient.Models.IndexDeploymentManagedDeployment(),
-                "pod" => new global::Soenneker.Pinecone.OpenApiClient.Models.IndexDeploymentPodDeployment(),
-                _ => new global::Soenneker.Pinecone.OpenApiClient.Models.IndexDeployment(),
-            };
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Pinecone.OpenApiClient.Models.IndexDeployment(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -64,9 +115,15 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "cloud", n => { Cloud = n.GetStringValue(); } },
                 { "deployment_type", n => { DeploymentType = n.GetStringValue(); } },
+                { "environment", n => { Environment = n.GetStringValue(); } },
+                { "pod_type", n => { PodType = n.GetStringValue(); } },
+                { "region", n => { Region = n.GetStringValue(); } },
+                { "replicas", n => { Replicas = n.GetIntValue(); } },
+                { "shards", n => { Shards = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -76,7 +133,13 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("cloud", Cloud);
             writer.WriteStringValue("deployment_type", DeploymentType);
+            writer.WriteStringValue("environment", Environment);
+            writer.WriteStringValue("pod_type", PodType);
+            writer.WriteStringValue("region", Region);
+            writer.WriteIntValue("replicas", Replicas);
+            writer.WriteIntValue("shards", Shards);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

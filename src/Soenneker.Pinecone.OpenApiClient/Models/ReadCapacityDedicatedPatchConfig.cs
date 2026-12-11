@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// Changes to the dedicated read capacity of an index. Every field is optional; omitted fields keep their current value. `scaling` and `manual` go together and must be sent as a pair: `scaling: Manual` without `manual` is rejected, and a `manual` block without `scaling: Manual` is not accepted by this schema (the service would silently ignore it). An index moving from `OnDemand` to `Dedicated` must supply `node_type`, `scaling`, and `manual`.
+    /// Changes to the dedicated read capacity of an index. Every field is optional; omitted fields keep their current value. Changing only `node_type` or `shards` keeps the current scaling strategy, including `Auto` bounds.`scaling` must be sent with its matching block: `manual` with `Manual`, or `auto` with `Auto`. A block without `scaling`, `scaling` without its block, or a block that does not match `scaling` is rejected, as is a key not listed here, such as `replicas` beside `scaling`, with an error that names it. An index moving from `OnDemand` to `Dedicated` must supply `node_type`, `shards`, `scaling`, and the matching block.If shard autoscaling is added later, its bounds may go in a new block beside `shards`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ReadCapacityDedicatedPatchConfig : IAdditionalDataHolder, IParsable
@@ -18,17 +18,31 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("auto") is null) { _explicitNullValueAuto = default!; _explicitNullProperties?.Remove("auto"); }
+            else if (parseNode.GetChildNode("auto") is { } nullNodeAuto && nullNodeAuto.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Auto = null;
             if (parseNode.GetChildNode("manual") is null) { _explicitNullValueManual = default!; _explicitNullProperties?.Remove("manual"); }
             else if (parseNode.GetChildNode("manual") is { } nullNodeManual && nullNodeManual.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Manual = null;
             if (parseNode.GetChildNode("node_type") is null) { _explicitNullValueNodeType = default!; _explicitNullProperties?.Remove("node_type"); }
             else if (parseNode.GetChildNode("node_type") is { } nullNodeNodeType && nullNodeNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NodeType = null;
             if (parseNode.GetChildNode("scaling") is null) { _explicitNullValueScaling = default!; _explicitNullProperties?.Remove("scaling"); }
             else if (parseNode.GetChildNode("scaling") is { } nullNodeScaling && nullNodeScaling.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scaling = null;
+            if (parseNode.GetChildNode("shards") is null) { _explicitNullValueShards = default!; _explicitNullProperties?.Remove("shards"); }
+            else if (parseNode.GetChildNode("shards") is { } nullNodeShards && nullNodeShards.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Shards = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Manual scaling changes. Omitted fields keep their current value.</summary>
+        /// <summary>The config to use for automatic replica scaling. Pinecone adds and removes replicas within `min_replicas` and `max_replicas` based on read load. A missing bound, or `shards` or any other unknown key inside `auto`, is rejected with an error that names the field.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigAuto? Auto { get => _explicitNullValueAuto; set { _explicitNullValueAuto = value; AdditionalData?.Remove("auto"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto"); else _explicitNullProperties?.Remove("auto"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigAuto? _explicitNullValueAuto = default!;
+#nullable restore
+#else
+        public global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigAuto Auto { get => _explicitNullValueAuto; set { _explicitNullValueAuto = value; AdditionalData?.Remove("auto"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto"); else _explicitNullProperties?.Remove("auto"); } }
+        private global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigAuto _explicitNullValueAuto = default!;
+#endif
+        /// <summary>Manual scaling changes. Sending this block with `scaling: Manual` sets a fixed replica count and turns replica autoscaling off. The shard count goes in `dedicated.shards`, not here: sending `shards` or any other key besides `replicas` inside `manual`, or leaving out `replicas`, is rejected with an error that names the field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigManualPatch? Manual { get => _explicitNullValueManual; set { _explicitNullValueManual = value; AdditionalData?.Remove("manual"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manual"); else _explicitNullProperties?.Remove("manual"); } }
@@ -48,7 +62,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string NodeType { get => _explicitNullValueNodeType; set { _explicitNullValueNodeType = value; AdditionalData?.Remove("node_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("node_type"); else _explicitNullProperties?.Remove("node_type"); } }
         private string _explicitNullValueNodeType = default!;
 #endif
-        /// <summary>The scaling strategy. Only `Manual` is supported. Required whenever `manual` is set.</summary>
+        /// <summary>The scaling strategy: `Manual` or `Auto`. Sending `Auto`, to turn autoscaling on or to change its bounds, requires an organization enabled for replica autoscaling; otherwise the request returns `403`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Scaling { get => _explicitNullValueScaling; set { _explicitNullValueScaling = value; AdditionalData?.Remove("scaling"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scaling"); else _explicitNullProperties?.Remove("scaling"); } }
@@ -58,6 +72,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string Scaling { get => _explicitNullValueScaling; set { _explicitNullValueScaling = value; AdditionalData?.Remove("scaling"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scaling"); else _explicitNullProperties?.Remove("scaling"); } }
         private string _explicitNullValueScaling = default!;
 #endif
+        /// <summary>The number of shards to use. Changing it keeps the current scaling strategy.</summary>
+        public int? Shards { get => _explicitNullValueShards; set { _explicitNullValueShards = value; AdditionalData?.Remove("shards"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shards"); else _explicitNullProperties?.Remove("shards"); } }
+        private int? _explicitNullValueShards = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.ReadCapacityDedicatedPatchConfig"/> and sets the default values.
         /// </summary>
@@ -81,11 +98,13 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "auto", n => { Auto = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigAuto>(global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigAuto.CreateFromDiscriminatorValue); } },
                 { "manual", n => { Manual = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigManualPatch>(global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigManualPatch.CreateFromDiscriminatorValue); } },
                 { "node_type", n => { NodeType = n.GetStringValue(); } },
                 { "scaling", n => { Scaling = n.GetStringValue(); } },
+                { "shards", n => { Shards = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -95,9 +114,11 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigAuto>("auto", Auto);
             writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.ScalingConfigManualPatch>("manual", Manual);
             writer.WriteStringValue("node_type", NodeType);
             writer.WriteStringValue("scaling", Scaling);
+            writer.WriteIntValue("shards", Shards);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

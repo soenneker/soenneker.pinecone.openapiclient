@@ -20,6 +20,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("collections") is null) { _explicitNullValueCollections = default!; _explicitNullProperties?.Remove("collections"); }
             else if (parseNode.GetChildNode("collections") is { } nullNodeCollections && nullNodeCollections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Collections = null;
+            if (parseNode.GetChildNode("incompatible_collections") is null) { _explicitNullValueIncompatibleCollections = default!; _explicitNullProperties?.Remove("incompatible_collections"); }
+            else if (parseNode.GetChildNode("incompatible_collections") is { } nullNodeIncompatibleCollections && nullNodeIncompatibleCollections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncompatibleCollections = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -33,6 +35,16 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 #else
         public List<global::Soenneker.Pinecone.OpenApiClient.Models.CollectionModel> Collections { get => _explicitNullValueCollections; set { _explicitNullValueCollections = value; AdditionalData?.Remove("collections"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("collections"); else _explicitNullProperties?.Remove("collections"); } }
         private List<global::Soenneker.Pinecone.OpenApiClient.Models.CollectionModel> _explicitNullValueCollections = default!;
+#endif
+        /// <summary>Collections that this API version can&apos;t describe, because they use features this API version can&apos;t represent. They still exist but are not included in `collections`. The array is empty when there are none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleCollection>? IncompatibleCollections { get => _explicitNullValueIncompatibleCollections; set { _explicitNullValueIncompatibleCollections = value; AdditionalData?.Remove("incompatible_collections"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incompatible_collections"); else _explicitNullProperties?.Remove("incompatible_collections"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleCollection>? _explicitNullValueIncompatibleCollections = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleCollection> IncompatibleCollections { get => _explicitNullValueIncompatibleCollections; set { _explicitNullValueIncompatibleCollections = value; AdditionalData?.Remove("incompatible_collections"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("incompatible_collections"); else _explicitNullProperties?.Remove("incompatible_collections"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleCollection> _explicitNullValueIncompatibleCollections = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Pinecone.OpenApiClient.Models.CollectionList"/> and sets the default values.
@@ -60,6 +72,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "collections", n => { Collections = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.CollectionModel>(global::Soenneker.Pinecone.OpenApiClient.Models.CollectionModel.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "incompatible_collections", n => { IncompatibleCollections = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleCollection>(global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleCollection.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -70,6 +83,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.CollectionModel>("collections", Collections);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.IncompatibleCollection>("incompatible_collections", IncompatibleCollections);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

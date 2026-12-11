@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// Document for reranking
+    /// The document from the request, returned when `return_documents` is `true`. It carries the request document&apos;s keys, and its values can be of any JSON type. Some models remove control characters from the string values of `rank_fields` before ranking, and return those values without them.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RankedDocumentDocument : IAdditionalDataHolder, IParsable
