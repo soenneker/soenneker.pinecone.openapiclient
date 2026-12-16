@@ -4636,13 +4636,13 @@
             "schema": {
               "type": "string",
               "description": "The kind of principal that receives permissions from a role binding.\n\nPossible values: \u0060user\u0060, \u0060service_account\u0060, \u0060api_key\u0060, \u0060invite\u0060.",
-              "example": "service_account",
               "x-enum": [
                 "user",
                 "service_account",
                 "api_key",
                 "invite"
-              ]
+              ],
+              "example": "service_account"
             }
           },
           {
@@ -4660,11 +4660,11 @@
             "schema": {
               "type": "string",
               "description": "The kind of resource scope a role binding applies to.\n\nPossible values: \u0060organization\u0060, \u0060project\u0060.",
-              "example": "project",
               "x-enum": [
                 "organization",
                 "project"
-              ]
+              ],
+              "example": "project"
             }
           },
           {
@@ -4674,7 +4674,6 @@
             "schema": {
               "type": "string",
               "description": "A role assigned to a principal at a resource scope.",
-              "example": "ProjectOwner",
               "x-enum": [
                 "OrgOwner",
                 "OrgManager",
@@ -4689,7 +4688,8 @@
                 "ControlPlaneViewer",
                 "DataPlaneEditor",
                 "DataPlaneViewer"
-              ]
+              ],
+              "example": "ProjectOwner"
             }
           }
         ],
@@ -5541,13 +5541,13 @@
               "items": {
                 "type": "string",
                 "description": "Status of a cost usage export. \u0060Pending\u0060 and \u0060InProgress\u0060 mean the job is still running; \u0060Completed\u0060 and \u0060Failed\u0060 are terminal and never change afterwards.\n\nPossible values: \u0060Pending\u0060, \u0060InProgress\u0060, \u0060Completed\u0060, or \u0060Failed\u0060.",
-                "example": "Completed",
                 "x-enum": [
                   "Pending",
                   "InProgress",
                   "Completed",
                   "Failed"
-                ]
+                ],
+                "example": "Completed"
               }
             },
             "example": [
@@ -29693,7 +29693,6 @@
             "items": {
               "type": "string",
               "description": "A role that can be assigned to an API key.\n\nPossible values: \u0060ProjectEditor\u0060, \u0060ProjectViewer\u0060, \u0060ControlPlaneEditor\u0060, \u0060ControlPlaneViewer\u0060, \u0060DataPlaneEditor\u0060, or \u0060DataPlaneViewer\u0060.",
-              "example": "ProjectEditor",
               "x-enum": [
                 "ProjectEditor",
                 "ProjectViewer",
@@ -29701,7 +29700,8 @@
                 "ControlPlaneViewer",
                 "DataPlaneEditor",
                 "DataPlaneViewer"
-              ]
+              ],
+              "example": "ProjectEditor"
             },
             "description": "The roles assigned to the API key."
           },
@@ -29782,21 +29782,21 @@
           "status": {
             "type": "string",
             "description": "Status of a cost usage export. \u0060Pending\u0060 and \u0060InProgress\u0060 mean the job is still running; \u0060Completed\u0060 and \u0060Failed\u0060 are terminal and never change afterwards.\n\nPossible values: \u0060Pending\u0060, \u0060InProgress\u0060, \u0060Completed\u0060, or \u0060Failed\u0060.",
-            "example": "Completed",
             "x-enum": [
               "Pending",
               "InProgress",
               "Completed",
               "Failed"
-            ]
+            ],
+            "example": "Completed"
           },
           "format": {
             "type": "string",
             "description": "Encoding of the generated file. \u0060zip\u0060 is a zip archive holding the cost records as one or more CSV files whose columns follow the FOCUS v1.4 Cost and Usage dataset, alongside a \u0060manifest.json\u0060 describing the archive. Each CSV starts with a header line and holds at most 800,000 rows, so larger exports are split across several files, named \u0060part-1-of-3.csv\u0060 through \u0060part-3-of-3.csv\u0060 and ordered by those names.\n\nEvery CSV carries these 45 columns, in this order: \u0060x_OrganizationId\u0060, \u0060SubAccountId\u0060, \u0060ResourceName\u0060, \u0060ResourceType\u0060, \u0060ChargePeriodStart\u0060, \u0060ChargePeriodEnd\u0060, \u0060BillingPeriodStart\u0060, \u0060BillingPeriodEnd\u0060, \u0060SkuId\u0060, \u0060ServiceName\u0060, \u0060PricingQuantity\u0060, \u0060PricingUnit\u0060, \u0060ConsumedQuantity\u0060, \u0060ConsumedUnit\u0060, \u0060ListUnitPrice\u0060, \u0060ListCost\u0060, \u0060ContractedUnitPrice\u0060, \u0060ContractedCost\u0060, \u0060EffectiveCost\u0060, \u0060BilledCost\u0060, \u0060BillingCurrency\u0060, \u0060PricingCategory\u0060, \u0060ChargeCategory\u0060, \u0060ChargeClass\u0060, \u0060ChargeFrequency\u0060, \u0060ServiceCategory\u0060, \u0060ServiceSubcategory\u0060, \u0060RegionId\u0060, \u0060RegionName\u0060, \u0060HostProviderName\u0060, \u0060ServiceProviderName\u0060, \u0060InvoiceIssuerName\u0060, \u0060InvoiceId\u0060, \u0060BillingAccountId\u0060, \u0060BillingAccountName\u0060, \u0060BillingAccountType\u0060, \u0060SubAccountName\u0060, \u0060SubAccountType\u0060, \u0060ResourceId\u0060, \u0060SkuPriceId\u0060, \u0060SkuMeter\u0060, \u0060ChargeDescription\u0060, \u0060x_CloudId\u0060, \u0060Tags\u0060, \u0060x_ProjectMetadata\u0060.\n\nColumns prefixed with \u0060x_\u0060 are Pinecone extensions, which is how FOCUS requires a provider to name a column the specification does not define. \u0060SubAccountId\u0060 and \u0060SubAccountName\u0060 identify the Pinecone project, and \u0060BillingAccountId\u0060 identifies the organization that is invoiced.\n\nRows are ordered by \u0060ChargePeriodStart\u0060, \u0060SubAccountName\u0060, \u0060ResourceName\u0060, \u0060ChargeDescription\u0060, \u0060SkuId\u0060, \u0060ResourceId\u0060, across the archive as a whole rather than within each file. \u0060InvoiceId\u0060 is provisional while its billing period is still open, so it may change for a period that has not yet closed.\n\nPossible values: \u0060zip\u0060.",
-            "example": "zip",
             "x-enum": [
               "zip"
-            ]
+            ],
+            "example": "zip"
           },
           "period_start": {
             "type": "string",
@@ -29899,11 +29899,11 @@
           "code": {
             "type": "string",
             "description": "Machine-readable classification of the failure. \u0060DEADLINE_EXCEEDED\u0060 means the export ran out of time and a shorter window may succeed; \u0060INTERNAL\u0060 covers every other failure and is worth retrying once.\n\nPossible values: \u0060DEADLINE_EXCEEDED\u0060 or \u0060INTERNAL\u0060.",
-            "example": "DEADLINE_EXCEEDED",
             "x-enum": [
               "DEADLINE_EXCEEDED",
               "INTERNAL"
-            ]
+            ],
+            "example": "DEADLINE_EXCEEDED"
           },
           "message": {
             "type": "string",
@@ -29977,7 +29977,6 @@
             "items": {
               "type": "string",
               "description": "A role that can be assigned to an API key.\n\nPossible values: \u0060ProjectEditor\u0060, \u0060ProjectViewer\u0060, \u0060ControlPlaneEditor\u0060, \u0060ControlPlaneViewer\u0060, \u0060DataPlaneEditor\u0060, or \u0060DataPlaneViewer\u0060.",
-              "example": "ProjectEditor",
               "x-enum": [
                 "ProjectEditor",
                 "ProjectViewer",
@@ -29985,7 +29984,8 @@
                 "ControlPlaneViewer",
                 "DataPlaneEditor",
                 "DataPlaneViewer"
-              ]
+              ],
+              "example": "ProjectEditor"
             },
             "description": "The roles to create the API key with. Default is \u0060[\u0022ProjectEditor\u0022]\u0060.\n"
           }
@@ -30069,13 +30069,13 @@
           "principal_type": {
             "type": "string",
             "description": "The kind of principal that receives permissions from a role binding.\n\nPossible values: \u0060user\u0060, \u0060service_account\u0060, \u0060api_key\u0060, \u0060invite\u0060.",
-            "example": "service_account",
             "x-enum": [
               "user",
               "service_account",
               "api_key",
               "invite"
-            ]
+            ],
+            "example": "service_account"
           },
           "principal_id": {
             "type": "string",
@@ -30085,11 +30085,11 @@
           "resource_type": {
             "type": "string",
             "description": "The kind of resource scope a role binding applies to.\n\nPossible values: \u0060organization\u0060, \u0060project\u0060.",
-            "example": "project",
             "x-enum": [
               "organization",
               "project"
-            ]
+            ],
+            "example": "project"
           },
           "resource_id": {
             "type": "string",
@@ -30099,7 +30099,6 @@
           "role": {
             "type": "string",
             "description": "A role assigned to a principal at a resource scope.",
-            "example": "ProjectOwner",
             "x-enum": [
               "OrgOwner",
               "OrgManager",
@@ -30114,7 +30113,8 @@
               "ControlPlaneViewer",
               "DataPlaneEditor",
               "DataPlaneViewer"
-            ]
+            ],
+            "example": "ProjectOwner"
           }
         }
       },
@@ -30190,12 +30190,12 @@
           "status": {
             "type": "string",
             "description": "The lifecycle status of an invite.\n\nPossible values: \u0060pending\u0060, \u0060expired\u0060, \u0060processed\u0060. List endpoints return only \u0060pending\u0060 and \u0060expired\u0060 invites; \u0060processed\u0060 is returned only when fetching a single invite by ID.",
-            "example": "pending",
             "x-enum": [
               "pending",
               "expired",
               "processed"
-            ]
+            ],
+            "example": "pending"
           },
           "expires_at": {
             "type": "string",
@@ -30432,13 +30432,13 @@
           "principal_type": {
             "type": "string",
             "description": "The kind of principal that receives permissions from a role binding.\n\nPossible values: \u0060user\u0060, \u0060service_account\u0060, \u0060api_key\u0060, \u0060invite\u0060.",
-            "example": "service_account",
             "x-enum": [
               "user",
               "service_account",
               "api_key",
               "invite"
-            ]
+            ],
+            "example": "service_account"
           },
           "principal_id": {
             "type": "string",
@@ -30448,11 +30448,11 @@
           "resource_type": {
             "type": "string",
             "description": "The kind of resource scope a role binding applies to.\n\nPossible values: \u0060organization\u0060, \u0060project\u0060.",
-            "example": "project",
             "x-enum": [
               "organization",
               "project"
-            ]
+            ],
+            "example": "project"
           },
           "resource_id": {
             "type": "string",
@@ -30461,7 +30461,6 @@
           "role": {
             "type": "string",
             "description": "A role assigned to a principal at a resource scope.",
-            "example": "ProjectOwner",
             "x-enum": [
               "OrgOwner",
               "OrgManager",
@@ -30476,7 +30475,8 @@
               "ControlPlaneViewer",
               "DataPlaneEditor",
               "DataPlaneViewer"
-            ]
+            ],
+            "example": "ProjectOwner"
           },
           "created_at": {
             "type": "string",
@@ -30505,11 +30505,11 @@
           "resource_type": {
             "type": "string",
             "description": "The kind of resource scope a role binding applies to.\n\nPossible values: \u0060organization\u0060, \u0060project\u0060.",
-            "example": "project",
             "x-enum": [
               "organization",
               "project"
-            ]
+            ],
+            "example": "project"
           },
           "resource_id": {
             "type": "string",
@@ -30518,7 +30518,6 @@
           "role": {
             "type": "string",
             "description": "A role assigned to a principal at a resource scope.",
-            "example": "ProjectOwner",
             "x-enum": [
               "OrgOwner",
               "OrgManager",
@@ -30533,7 +30532,8 @@
               "ControlPlaneViewer",
               "DataPlaneEditor",
               "DataPlaneViewer"
-            ]
+            ],
+            "example": "ProjectOwner"
           }
         },
         "description": "A role to grant to the principal being created. \u0060resource_type\u0060 selects the binding scope and acts as the tag for the entry.\n\nFor \u0060organization\u0060 scope, omit \u0060resource_id\u0060; the binding applies to the principal\u0027s organization (inferred from the request context). For \u0060project\u0060 scope, \u0060resource_id\u0060 is required and must be the project UUID."
@@ -30693,7 +30693,6 @@
             "items": {
               "type": "string",
               "description": "A role that can be assigned to an API key.\n\nPossible values: \u0060ProjectEditor\u0060, \u0060ProjectViewer\u0060, \u0060ControlPlaneEditor\u0060, \u0060ControlPlaneViewer\u0060, \u0060DataPlaneEditor\u0060, or \u0060DataPlaneViewer\u0060.",
-              "example": "ProjectEditor",
               "x-enum": [
                 "ProjectEditor",
                 "ProjectViewer",
@@ -30701,7 +30700,8 @@
                 "ControlPlaneViewer",
                 "DataPlaneEditor",
                 "DataPlaneViewer"
-              ]
+              ],
+              "example": "ProjectEditor"
             },
             "description": "A new set of roles for the API key. Existing roles will be removed if not included.\n\nIf this field is omitted, the roles will not be updated."
           }
@@ -30805,11 +30805,11 @@
           "type": {
             "type": "string",
             "description": "The kind of account.\n\nPossible values: \u0060personal\u0060 or \u0060sso\u0060. \u0060personal\u0060 is any account that is\nnot tied to an SSO connection, such as email/code, Google, or GitHub\nlogin. \u0060sso\u0060 is an account on the organization\u0027s SSO connection.",
-            "example": "sso",
             "x-enum": [
               "personal",
               "sso"
-            ]
+            ],
+            "example": "sso"
           },
           "name_id": {
             "type": "string",
@@ -31669,13 +31669,13 @@
           "operation_type": {
             "type": "string",
             "description": "The kind of action represented by this operation, such as uploading or deleting a file.",
-            "example": "upload_file",
             "x-enum": [
               "upload_file",
               "upsert_file",
               "update_file_metadata",
               "delete_file"
-            ]
+            ],
+            "example": "upload_file"
           },
           "file_id": {
             "type": "string",
@@ -31686,12 +31686,12 @@
           "status": {
             "type": "string",
             "description": "The status of the operation.\n\n- \u0060Processing\u0060: The operation is in progress.\n- \u0060Completed\u0060: The operation finished successfully.\n- \u0060Failed\u0060: The operation failed. See \u0060error_message\u0060 for details.",
-            "example": "Processing",
             "x-enum": [
               "Processing",
               "Completed",
               "Failed"
-            ]
+            ],
+            "example": "Processing"
           },
           "created_on": {
             "type": "string",
@@ -32221,12 +32221,12 @@
           "status": {
             "type": "string",
             "description": "Current status of the backup.",
-            "example": "Ready",
             "x-enum": [
               "Initializing",
               "Ready",
               "InitializationFailed"
-            ]
+            ],
+            "example": "Ready"
           },
           "cloud": {
             "type": "string",
@@ -32318,13 +32318,13 @@
           "status": {
             "type": "string",
             "description": "Current lifecycle status of the backup.",
-            "example": "Ready",
             "x-enum": [
               "Scheduled",
               "Initializing",
               "Ready",
               "InitializationFailed"
-            ]
+            ],
+            "example": "Ready"
           },
           "cloud": {
             "type": "string",
@@ -32439,20 +32439,20 @@
           "type": {
             "type": "string",
             "description": "Schedule category. Only time-based schedules are supported.",
-            "example": "time-based",
             "x-enum": [
               "time-based"
-            ]
+            ],
+            "example": "time-based"
           },
           "frequency": {
             "type": "string",
             "description": "How often the scheduled backup runs.",
-            "example": "daily",
             "x-enum": [
               "daily",
               "weekly",
               "monthly"
-            ]
+            ],
+            "example": "daily"
           }
         },
         "description": "Time-based schedule configuration for automatic index backups. Only time-based schedules are supported."
@@ -32495,20 +32495,20 @@
           "schedule_type": {
             "type": "string",
             "description": "Schedule category. Only time-based schedules are supported.",
-            "example": "time-based",
             "x-enum": [
               "time-based"
-            ]
+            ],
+            "example": "time-based"
           },
           "frequency": {
             "type": "string",
             "description": "How often the scheduled backup runs.",
-            "example": "daily",
             "x-enum": [
               "daily",
               "weekly",
               "monthly"
-            ]
+            ],
+            "example": "daily"
           },
           "retention_expire_after_days": {
             "minimum": 1,
@@ -32625,13 +32625,13 @@
           "status": {
             "type": "string",
             "description": "The status of the collection.\n\nPossible values: \u0060Initializing\u0060, \u0060Ready\u0060, \u0060Terminating\u0060, or \u0060Terminated\u0060.",
-            "example": "Initializing",
             "x-enum": [
               "Initializing",
               "Ready",
               "Terminating",
               "Terminated"
-            ]
+            ],
+            "example": "Initializing"
           },
           "dimension": {
             "maximum": 20000,
@@ -32691,11 +32691,11 @@
           "on_error": {
             "type": "string",
             "description": "What a record the new index cannot take does to the conversion.\n\nPossible values:\n- \u0060abort\u0060: the conversion fails, and the job\u0027s \u0060error\u0060 names the record and the reason.\n- \u0060continue\u0060: the record is skipped and counted in the job\u0027s \u0060records_skipped\u0060.",
-            "example": "abort",
             "x-enum": [
               "abort",
               "continue"
-            ]
+            ],
+            "example": "abort"
           }
         },
         "description": "How a conversion handles a source record the new index cannot take, such as a record whose metadata value for a \u0060full_text_search\u0060 field is not a string. Records the schema can hold are never affected. If omitted, \u0060on_error\u0060 is \u0060abort\u0060."
@@ -32767,14 +32767,14 @@
           "status": {
             "type": "string",
             "description": "Status of the conversion job.\n\nPossible values: \u0060Pending\u0060, \u0060InProgress\u0060, \u0060Completed\u0060, \u0060Failed\u0060, or \u0060Cancelled\u0060.",
-            "example": "InProgress",
             "x-enum": [
               "Pending",
               "InProgress",
               "Completed",
               "Failed",
               "Cancelled"
-            ]
+            ],
+            "example": "InProgress"
           },
           "error_mode": {
             "$ref": "#/components/schemas/ConversionErrorMode"
@@ -32967,12 +32967,12 @@
           "metric": {
             "type": "string",
             "description": "The distance metric used for similarity search. Defaults to the model\u0027s default metric.\n\nPossible values: \u0060cosine\u0060, \u0060dotproduct\u0060, or \u0060euclidean\u0060.",
-            "example": "cosine",
             "x-enum": [
               "cosine",
               "dotproduct",
               "euclidean"
-            ]
+            ],
+            "example": "cosine"
           },
           "write_parameters": {
             "$ref": "#/components/schemas/CreateEmbedConfigWriteParametersProperty"
@@ -33009,12 +33009,12 @@
           "cloud": {
             "type": "string",
             "description": "The public cloud where you would like your index hosted.\n\nPossible values: \u0060gcp\u0060, \u0060aws\u0060, or \u0060azure\u0060.",
-            "example": "aws",
             "x-enum": [
               "gcp",
               "aws",
               "azure"
-            ]
+            ],
+            "example": "aws"
           },
           "region": {
             "type": "string",
@@ -33273,12 +33273,12 @@
           "metric": {
             "type": "string",
             "description": "The distance metric used for similarity search. Defaults to the model\u0027s default metric. \u0060gemini-embedding-2\u0060 takes \u0060cosine\u0060 only.\n\nPossible values: \u0060cosine\u0060, \u0060dotproduct\u0060, or \u0060euclidean\u0060.",
-            "example": "cosine",
             "x-enum": [
               "cosine",
               "dotproduct",
               "euclidean"
-            ]
+            ],
+            "example": "cosine"
           },
           "write_parameters": {
             "$ref": "#/components/schemas/CreateMediaEmbedConfigWriteParametersProperty"
@@ -33551,22 +33551,22 @@
           "deployment_type": {
             "type": "string",
             "description": "The infrastructure model of the index: \u0060pod\u0060, \u0060managed\u0060, or \u0060byoc\u0060. Clients should accept values not listed here.",
-            "example": "managed",
             "x-enum": [
               "pod",
               "managed",
               "byoc"
-            ]
+            ],
+            "example": "managed"
           },
           "cloud": {
             "type": "string",
             "description": "The public cloud where the index is hosted. Present on \u0060managed\u0060 deployments.\n\nPossible values: \u0060gcp\u0060, \u0060aws\u0060, or \u0060azure\u0060.",
-            "example": "aws",
             "x-enum": [
               "gcp",
               "aws",
               "azure"
-            ]
+            ],
+            "example": "aws"
           },
           "region": {
             "type": "string",
@@ -33861,7 +33861,6 @@
           "type": {
             "type": "string",
             "description": "The field type: \u0060dense_vector\u0060, \u0060sparse_vector\u0060, \u0060string\u0060, \u0060media\u0060, \u0060string_list\u0060, \u0060float\u0060, \u0060boolean\u0060, \u0060semantic_text\u0060, or \u0060integer\u0060. Absent on legacy metadata fields. Clients should accept values not listed here.",
-            "example": "dense_vector",
             "x-enum": [
               "dense_vector",
               "sparse_vector",
@@ -33872,7 +33871,8 @@
               "boolean",
               "semantic_text",
               "integer"
-            ]
+            ],
+            "example": "dense_vector"
           },
           "description": {
             "type": "string",
@@ -33889,12 +33889,12 @@
           "metric": {
             "type": "string",
             "description": "The distance metric used for similarity search. Present on \u0060dense_vector\u0060 and \u0060semantic_text\u0060 fields.\n\nPossible values: \u0060cosine\u0060, \u0060dotproduct\u0060, or \u0060euclidean\u0060.",
-            "example": "cosine",
             "x-enum": [
               "cosine",
               "dotproduct",
               "euclidean"
-            ]
+            ],
+            "example": "cosine"
           },
           "filterable": {
             "type": "boolean",
@@ -33960,12 +33960,12 @@
           "cloud": {
             "type": "string",
             "description": "The public cloud where the index is hosted.\n\nPossible values: \u0060gcp\u0060, \u0060aws\u0060, or \u0060azure\u0060.",
-            "example": "aws",
             "x-enum": [
               "gcp",
               "aws",
               "azure"
-            ]
+            ],
+            "example": "aws"
           },
           "region": {
             "type": "string",
@@ -34195,11 +34195,11 @@
           "scaling": {
             "type": "string",
             "description": "The scaling strategy: \u0060Manual\u0060 or \u0060Auto\u0060. Sending \u0060Auto\u0060, to turn autoscaling on or to change its bounds, requires an organization enabled for replica autoscaling; otherwise the request returns \u0060403\u0060.",
-            "example": "Auto",
             "x-enum": [
               "Manual",
               "Auto"
-            ]
+            ],
+            "example": "Auto"
           },
           "manual": {
             "$ref": "#/components/schemas/ScalingConfigManualPatch"
@@ -34407,12 +34407,12 @@
           "metric": {
             "type": "string",
             "description": "The distance metric used for similarity search.\n\nPossible values: \u0060cosine\u0060, \u0060dotproduct\u0060, or \u0060euclidean\u0060.",
-            "example": "cosine",
             "x-enum": [
               "cosine",
               "dotproduct",
               "euclidean"
-            ]
+            ],
+            "example": "cosine"
           },
           "write_parameters": {
             "$ref": "#/components/schemas/ResponseEmbedConfigWriteParametersProperty"
@@ -34606,13 +34606,13 @@
           "status": {
             "type": "string",
             "description": "Status of the restore job.\n\nPossible values: \u0060Pending\u0060, \u0060Completed\u0060, \u0060Failed\u0060, or \u0060Cancelled\u0060.",
-            "example": "Completed",
             "x-enum": [
               "Pending",
               "Completed",
               "Failed",
               "Cancelled"
-            ]
+            ],
+            "example": "Completed"
           },
           "created_at": {
             "type": "string",
@@ -34736,12 +34736,12 @@
           "frequency": {
             "type": "string",
             "description": "How often the scheduled backup runs.",
-            "example": "weekly",
             "x-enum": [
               "daily",
               "weekly",
               "monthly"
-            ]
+            ],
+            "example": "weekly"
           },
           "retention": {
             "$ref": "#/components/schemas/BackupScheduleRetentionInput"
@@ -34832,14 +34832,14 @@
           "status": {
             "type": "string",
             "description": "The status of the operation.\n\nPossible values: \u0060Pending\u0060, \u0060InProgress\u0060, \u0060Failed\u0060, \u0060Completed\u0060, or \u0060Cancelled\u0060.",
-            "example": "Pending",
             "x-enum": [
               "Pending",
               "InProgress",
               "Failed",
               "Completed",
               "Cancelled"
-            ]
+            ],
+            "example": "Pending"
           },
           "createdAt": {
             "type": "string",
@@ -36446,10 +36446,10 @@
           "type": {
             "type": "string",
             "description": "The fusion method.\n\nPossible values: \u0060rrf\u0060 (reciprocal rank fusion). An unrecognized value is rejected with \u0060400\u0060.",
-            "example": "rrf",
             "x-enum": [
               "rrf"
-            ]
+            ],
+            "example": "rrf"
           },
           "rank_constant": {
             "maximum": 4294967295,
@@ -37331,11 +37331,11 @@
           "type": {
             "type": "string",
             "description": "The type of model.\n\nPossible values: \u0060embed\u0060 or \u0060rerank\u0060. Clients should accept values not listed here, because more may be added.",
-            "example": "embed",
             "x-enum": [
               "embed",
               "rerank"
-            ]
+            ],
+            "example": "embed"
           },
           "vector_type": {
             "type": "string",
@@ -37466,22 +37466,22 @@
           "type": {
             "type": "string",
             "description": "The parameter type e.g. \u0027one_of\u0027, \u0027numeric_range\u0027, or \u0027any\u0027.\n\nIf the type is \u0027one_of\u0027, then \u0027allowed_values\u0027 will be set, and the value specified must be one of the allowed values. \u0027one_of\u0027 is only compatible with value_type \u0027string\u0027 or \u0027integer\u0027.\n\nIf \u0027numeric_range\u0027, then \u0027min\u0027 and \u0027max\u0027 will be set, then the value specified must adhere to the value_type and must fall within the \u0060[min, max]\u0060 range (inclusive).\n\nIf \u0027any\u0027 then any value is allowed, as long as it adheres to the value_type.\n\nClients should accept values not listed here.",
-            "example": "one_of",
             "x-enum": [
               "one_of",
               "numeric_range",
               "any"
-            ]
+            ],
+            "example": "one_of"
           },
           "value_type": {
             "type": "string",
             "description": "The type of value the parameter accepts: \u0027string\u0027, \u0027integer\u0027, or \u0027boolean\u0027. Clients should accept values not listed here.",
-            "example": "string",
             "x-enum": [
               "string",
               "integer",
               "boolean"
-            ]
+            ],
+            "example": "string"
           },
           "required": {
             "type": "boolean",
@@ -44076,7 +44076,6 @@
           "reason": {
             "type": "string",
             "description": "The exact cause of the error, when the error names one. Only some errors set it, and only on API version 2026-10 and later. Each reason belongs to one \u0060code\u0060, keeps its name and meaning within an API version, and documents the \u0060details\u0060 keys it sets. New reasons may be added: treat a value you don\u0027t recognize as if \u0060reason\u0060 were absent, and act on \u0060code\u0060.\n\nPossible values:\n- \u0060RESOURCE_INCOMPATIBLE_WITH_API_VERSION\u0060 (\u0060FAILED_PRECONDITION\u0060): the resource uses features this API version can\u0027t represent. Retrying with the same API version fails; use a version from \u0060details.minimum_api_version\u0060 or \u0060details.preview_api_version\u0060. When neither is set, no public API version can act on the resource yet. \u0060details\u0060: \u0060api_version\u0060, \u0060minimum_api_version\u0060, \u0060preview_api_version\u0060.\n- \u0060FIELD_REQUIRED\u0060 (\u0060INVALID_ARGUMENT\u0060): a required request field or block is missing or \u0060null\u0060. When several are missing, \u0060details.field_path\u0060 names the first and the message names them all. \u0060details\u0060: \u0060field_path\u0060.\n- \u0060INVALID_FIELD_TYPE\u0060 (\u0060INVALID_ARGUMENT\u0060): a request field holds the wrong JSON type. \u0060details\u0060: \u0060field_path\u0060, \u0060expected_type\u0060, \u0060actual_type\u0060.\n- \u0060FIELD_VALUE_OUT_OF_RANGE\u0060 (\u0060INVALID_ARGUMENT\u0060): a well-typed request field holds a value outside its allowed range on its own. \u0060details\u0060: \u0060field_path\u0060, \u0060actual_value\u0060, and \u0060minimum\u0060, \u0060maximum\u0060 or both.\n- \u0060FIELD_VALUES_CONFLICT\u0060 (\u0060INVALID_ARGUMENT\u0060): two request fields are each valid on their own but not together, such as \u0060auto.max_replicas\u0060 not greater than \u0060auto.min_replicas\u0060, or a \u0060manual\u0060 block sent with \u0060scaling: Auto\u0060. \u0060details\u0060: \u0060field_path\u0060, \u0060related_field_path\u0060, \u0060relation\u0060, and \u0060actual_value\u0060 and \u0060related_value\u0060 where the fields have values.\n- \u0060ALLOCATION_QUOTA_EXCEEDED\u0060 (\u0060RESOURCE_EXHAUSTED\u0060, HTTP status \u0060403\u0060): the request would take a capacity allocation, such as dedicated read nodes, over its quota. Retrying the same request fails; it succeeds once the request asks for less, other usage is released, or the quota is raised. \u0060details\u0060: \u0060quota\u0060, \u0060limit\u0060, \u0060requested\u0060, \u0060index\u0060.\n- \u0060FEATURE_NOT_ENABLED\u0060 (\u0060FORBIDDEN\u0060): the organization isn\u0027t entitled to a feature the request uses. Retrying the same request fails; send a request that doesn\u0027t use the feature, or contact support to enable it. \u0060details\u0060: \u0060feature\u0060.",
-            "example": "RESOURCE_INCOMPATIBLE_WITH_API_VERSION",
             "x-enum": [
               "RESOURCE_INCOMPATIBLE_WITH_API_VERSION",
               "FIELD_REQUIRED",
@@ -44085,7 +44084,8 @@
               "FIELD_VALUES_CONFLICT",
               "ALLOCATION_QUOTA_EXCEEDED",
               "FEATURE_NOT_ENABLED"
-            ]
+            ],
+            "example": "RESOURCE_INCOMPATIBLE_WITH_API_VERSION"
           },
           "message": {
             "type": "string",
@@ -44263,7 +44263,6 @@
           "code": {
             "type": "string",
             "description": "The error code.\n\nPossible values: \u0060OK\u0060, \u0060UNKNOWN\u0060, \u0060INVALID_ARGUMENT\u0060, \u0060DEADLINE_EXCEEDED\u0060, \u0060NOT_FOUND\u0060, \u0060ALREADY_EXISTS\u0060, \u0060PERMISSION_DENIED\u0060, \u0060UNAUTHENTICATED\u0060, \u0060RESOURCE_EXHAUSTED\u0060, \u0060FAILED_PRECONDITION\u0060, \u0060ABORTED\u0060, \u0060OUT_OF_RANGE\u0060, \u0060INTERNAL\u0060, \u0060FORBIDDEN\u0060, \u0060PAYMENT_REQUIRED\u0060, \u0060SERVICE_UNAVAILABLE\u0060, or \u0060PAYLOAD_TOO_LARGE\u0060.",
-            "example": "INVALID_ARGUMENT",
             "x-enum": [
               "OK",
               "UNKNOWN",
@@ -44282,12 +44281,12 @@
               "PAYMENT_REQUIRED",
               "SERVICE_UNAVAILABLE",
               "PAYLOAD_TOO_LARGE"
-            ]
+            ],
+            "example": "INVALID_ARGUMENT"
           },
           "reason": {
             "type": "string",
             "description": "The exact cause of the error, when the error names one. Only some errors set it, and only on API version 2026-10 and later. Each reason belongs to one \u0060code\u0060, keeps its name and meaning within an API version, and documents the \u0060details\u0060 keys it sets. New reasons may be added: treat a value you don\u0027t recognize as if \u0060reason\u0060 were absent, and act on \u0060code\u0060.\n\nPossible values:\n- \u0060TOO_MANY_DOCUMENTS\u0060 (\u0060INVALID_ARGUMENT\u0060): the request has more documents than the operation takes. \u0060details\u0060: \u0060limit_documents\u0060, \u0060actual_documents\u0060.\n- \u0060RATE_LIMIT_EXCEEDED\u0060 (\u0060RESOURCE_EXHAUSTED\u0060): a per-second or per-minute limit was hit. The same request can succeed after backing off. Today embedding limits set it, with \u0060details\u0060 keys \u0060field\u0060 and \u0060model\u0060.\n- \u0060MONTHLY_LIMIT_EXCEEDED\u0060 (\u0060RESOURCE_EXHAUSTED\u0060): a limit for the current month was hit. Retrying fails until the limit resets or the plan changes. Today embedding limits set it, with \u0060details\u0060 keys \u0060field\u0060 and \u0060model\u0060.\n- \u0060FILE_TOO_LARGE\u0060 (\u0060INVALID_ARGUMENT\u0060): a file in a \u0060media\u0060 value is over the size limit. Send a smaller file. \u0060details\u0060: \u0060document_id\u0060, \u0060field\u0060, \u0060part\u0060, \u0060limit_bytes\u0060, \u0060actual_bytes\u0060.\n- \u0060IMAGE_TOO_MANY_PIXELS\u0060 (\u0060INVALID_ARGUMENT\u0060): an image in a \u0060media\u0060 value is over the model\u0027s pixel limit, alone or together with the value\u0027s other images. Send fewer or smaller images. \u0060details\u0060: \u0060document_id\u0060, \u0060field\u0060, \u0060part\u0060, \u0060limit_pixels\u0060, \u0060actual_pixels\u0060.\n- \u0060TOO_MANY_FILES\u0060 (\u0060INVALID_ARGUMENT\u0060): a \u0060media\u0060 value holds more files, or more kinds of file, than the model takes in one value. Send fewer files in the value or query, or split them across documents. \u0060details\u0060: \u0060document_id\u0060, \u0060field\u0060.\n- \u0060MEDIA_TYPE_NOT_SUPPORTED\u0060 (\u0060INVALID_ARGUMENT\u0060): a file\u0027s type is one the field\u0027s model doesn\u0027t read. \u0060details\u0060: \u0060document_id\u0060, \u0060field\u0060, \u0060part\u0060, \u0060mime_type\u0060.\n- \u0060MEDIA_TYPE_NOT_ALLOWED\u0060 (\u0060INVALID_ARGUMENT\u0060): a file\u0027s type is not in the field\u0027s \u0060mime_types\u0060. \u0060details\u0060: \u0060document_id\u0060, \u0060field\u0060, \u0060part\u0060, \u0060mime_type\u0060.\n- \u0060INVALID_MEDIA_DATA\u0060 (\u0060INVALID_ARGUMENT\u0060): a file\u0027s \u0060data\u0060 isn\u0027t valid base64, its bytes don\u0027t match its \u0060mime_type\u0060, or the file can\u0027t be read. \u0060details\u0060: \u0060field\u0060, and when known, \u0060document_id\u0060, \u0060part\u0060 and \u0060mime_type\u0060.",
-            "example": "TOO_MANY_DOCUMENTS",
             "x-enum": [
               "TOO_MANY_DOCUMENTS",
               "RATE_LIMIT_EXCEEDED",
@@ -44298,7 +44297,8 @@
               "MEDIA_TYPE_NOT_SUPPORTED",
               "MEDIA_TYPE_NOT_ALLOWED",
               "INVALID_MEDIA_DATA"
-            ]
+            ],
+            "example": "TOO_MANY_DOCUMENTS"
           },
           "message": {
             "type": "string",
@@ -49069,12 +49069,12 @@
               "metric": {
                 "type": "string",
                 "description": "The distance metric used for similarity search.\n\nPossible values: \u0060cosine\u0060, \u0060dotproduct\u0060, or \u0060euclidean\u0060.",
-                "example": "cosine",
                 "x-enum": [
                   "cosine",
                   "dotproduct",
                   "euclidean"
-                ]
+                ],
+                "example": "cosine"
               }
             },
             "additionalProperties": {
@@ -49246,12 +49246,12 @@
               "cloud": {
                 "type": "string",
                 "description": "The public cloud where the index is hosted.\n\nPossible values: \u0060gcp\u0060, \u0060aws\u0060, or \u0060azure\u0060.",
-                "example": "aws",
                 "x-enum": [
                   "gcp",
                   "aws",
                   "azure"
-                ]
+                ],
+                "example": "aws"
               },
               "region": {
                 "type": "string",
@@ -49653,7 +49653,18 @@
                 "description": "The one-field form of \u0060fields\u0060. Provide \u0060field\u0060 or \u0060fields\u0060 (one is required, not both)."
               },
               "query": {
-                "description": "The value of a \u0060media\u0060 field, or the query of an \u0060embed\u0060 scoring method on one. One of: **text**, a string; **one part**, an object with \u0060type\u0060; or **a list of parts**, in order (each item an object; no bare strings).\n\nA part is \u0060{\u0022type\u0022: \u0022text\u0022, \u0022text\u0022: \u0022...\u0022}\u0060 or \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022image/jpeg\u0022, \u0022data\u0022: \u0022...\u0022}\u0060, where \u0060data\u0060 is the file\u0027s bytes as base64 or a base64 data URL. Pinecone embeds every part, in order, into one vector.\n\nEach file is at most 10 MB. The model sets the other limits. \u0060gemini-embedding-2\u0060 reads JPEG, PNG and PDF; takes up to 6 images or one PDF per value, not both; takes images up to 16 megapixels (4 in a query) and 24 megapixels per value; embeds the first 6 pages of a PDF; and takes 8,192 tokens per value, files included. Text beyond that is cut from the end, or refused when \u0060truncate\u0060 is \u0060NONE\u0060.\n\nFetch and search return the value as written, with each file as \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022...\u0022, \u0022sha256\u0022: \u0022...\u0022}\u0060. File bytes aren\u0027t stored, so a value read back can\u0027t be written back."
+                "description": "The value of a \u0060media\u0060 field, or the query of an \u0060embed\u0060 scoring method on one. One of: **text**, a string; **one part**, an object with \u0060type\u0060; or **a list of parts**, in order (each item an object; no bare strings).\n\nA part is \u0060{\u0022type\u0022: \u0022text\u0022, \u0022text\u0022: \u0022...\u0022}\u0060 or \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022image/jpeg\u0022, \u0022data\u0022: \u0022...\u0022}\u0060, where \u0060data\u0060 is the file\u0027s bytes as base64 or a base64 data URL. Pinecone embeds every part, in order, into one vector.\n\nEach file is at most 10 MB. The model sets the other limits. \u0060gemini-embedding-2\u0060 reads JPEG, PNG and PDF; takes up to 6 images or one PDF per value, not both; takes images up to 16 megapixels (4 in a query) and 24 megapixels per value; embeds the first 6 pages of a PDF; and takes 8,192 tokens per value, files included. Text beyond that is cut from the end, or refused when \u0060truncate\u0060 is \u0060NONE\u0060.\n\nFetch and search return the value as written, with each file as \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022...\u0022, \u0022sha256\u0022: \u0022...\u0022}\u0060. File bytes aren\u0027t stored, so a value read back can\u0027t be written back.",
+                "example": [
+                  {
+                    "text": "Vintage red bicycle, steel frame, wicker basket",
+                    "type": "text"
+                  },
+                  {
+                    "data": "/9j/4AAQSkZJRgABAQAAAQABAAD...",
+                    "mime_type": "image/jpeg",
+                    "type": "file"
+                  }
+                ]
               },
               "parameters": {
                 "$ref": "#/components/schemas/EmbedScoringParametersProperty"
@@ -50269,12 +50280,12 @@
         "metric": {
           "type": "string",
           "description": "The distance metric used for similarity search.\n\nPossible values: \u0060cosine\u0060, \u0060dotproduct\u0060, or \u0060euclidean\u0060.",
-          "example": "cosine",
           "x-enum": [
             "cosine",
             "dotproduct",
             "euclidean"
-          ]
+          ],
+          "example": "cosine"
         }
       },
       "additionalProperties": {
@@ -50460,7 +50471,18 @@
       "description": "The value of a single document field. Scalar fields carry the same types as metadata (\u0022must be a boolean, number, string, or array of strings\u0022); a field declared in the index schema as \u0060dense_vector\u0060 carries an array of numbers, one declared \u0060sparse_vector\u0060 carries a \u0060SparseValues\u0060 object, and one declared \u0060media\u0060 carries a \u0060MediaValue\u0060. Which names are vector or media fields is a property of the index, not of this request."
     },
     "MediaValue": {
-      "description": "The value of a \u0060media\u0060 field, or the query of an \u0060embed\u0060 scoring method on one. One of: **text**, a string; **one part**, an object with \u0060type\u0060; or **a list of parts**, in order (each item an object; no bare strings).\n\nA part is \u0060{\u0022type\u0022: \u0022text\u0022, \u0022text\u0022: \u0022...\u0022}\u0060 or \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022image/jpeg\u0022, \u0022data\u0022: \u0022...\u0022}\u0060, where \u0060data\u0060 is the file\u0027s bytes as base64 or a base64 data URL. Pinecone embeds every part, in order, into one vector.\n\nEach file is at most 10 MB. The model sets the other limits. \u0060gemini-embedding-2\u0060 reads JPEG, PNG and PDF; takes up to 6 images or one PDF per value, not both; takes images up to 16 megapixels (4 in a query) and 24 megapixels per value; embeds the first 6 pages of a PDF; and takes 8,192 tokens per value, files included. Text beyond that is cut from the end, or refused when \u0060truncate\u0060 is \u0060NONE\u0060.\n\nFetch and search return the value as written, with each file as \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022...\u0022, \u0022sha256\u0022: \u0022...\u0022}\u0060. File bytes aren\u0027t stored, so a value read back can\u0027t be written back."
+      "description": "The value of a \u0060media\u0060 field, or the query of an \u0060embed\u0060 scoring method on one. One of: **text**, a string; **one part**, an object with \u0060type\u0060; or **a list of parts**, in order (each item an object; no bare strings).\n\nA part is \u0060{\u0022type\u0022: \u0022text\u0022, \u0022text\u0022: \u0022...\u0022}\u0060 or \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022image/jpeg\u0022, \u0022data\u0022: \u0022...\u0022}\u0060, where \u0060data\u0060 is the file\u0027s bytes as base64 or a base64 data URL. Pinecone embeds every part, in order, into one vector.\n\nEach file is at most 10 MB. The model sets the other limits. \u0060gemini-embedding-2\u0060 reads JPEG, PNG and PDF; takes up to 6 images or one PDF per value, not both; takes images up to 16 megapixels (4 in a query) and 24 megapixels per value; embeds the first 6 pages of a PDF; and takes 8,192 tokens per value, files included. Text beyond that is cut from the end, or refused when \u0060truncate\u0060 is \u0060NONE\u0060.\n\nFetch and search return the value as written, with each file as \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022...\u0022, \u0022sha256\u0022: \u0022...\u0022}\u0060. File bytes aren\u0027t stored, so a value read back can\u0027t be written back.",
+      "example": [
+        {
+          "text": "Vintage red bicycle, steel frame, wicker basket",
+          "type": "text"
+        },
+        {
+          "data": "/9j/4AAQSkZJRgABAQAAAQABAAD...",
+          "mime_type": "image/jpeg",
+          "type": "file"
+        }
+      ]
     },
     "MetadataValue": {
       "description": "The value of a single metadata field. Nested objects and mixed-type lists are rejected: \u0022Metadata value must be a string, number, boolean or list of strings\u0022."
@@ -50795,7 +50817,18 @@
           "description": "The one-field form of \u0060fields\u0060. Provide \u0060field\u0060 or \u0060fields\u0060 (one is required, not both)."
         },
         "query": {
-          "description": "The value of a \u0060media\u0060 field, or the query of an \u0060embed\u0060 scoring method on one. One of: **text**, a string; **one part**, an object with \u0060type\u0060; or **a list of parts**, in order (each item an object; no bare strings).\n\nA part is \u0060{\u0022type\u0022: \u0022text\u0022, \u0022text\u0022: \u0022...\u0022}\u0060 or \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022image/jpeg\u0022, \u0022data\u0022: \u0022...\u0022}\u0060, where \u0060data\u0060 is the file\u0027s bytes as base64 or a base64 data URL. Pinecone embeds every part, in order, into one vector.\n\nEach file is at most 10 MB. The model sets the other limits. \u0060gemini-embedding-2\u0060 reads JPEG, PNG and PDF; takes up to 6 images or one PDF per value, not both; takes images up to 16 megapixels (4 in a query) and 24 megapixels per value; embeds the first 6 pages of a PDF; and takes 8,192 tokens per value, files included. Text beyond that is cut from the end, or refused when \u0060truncate\u0060 is \u0060NONE\u0060.\n\nFetch and search return the value as written, with each file as \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022...\u0022, \u0022sha256\u0022: \u0022...\u0022}\u0060. File bytes aren\u0027t stored, so a value read back can\u0027t be written back."
+          "description": "The value of a \u0060media\u0060 field, or the query of an \u0060embed\u0060 scoring method on one. One of: **text**, a string; **one part**, an object with \u0060type\u0060; or **a list of parts**, in order (each item an object; no bare strings).\n\nA part is \u0060{\u0022type\u0022: \u0022text\u0022, \u0022text\u0022: \u0022...\u0022}\u0060 or \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022image/jpeg\u0022, \u0022data\u0022: \u0022...\u0022}\u0060, where \u0060data\u0060 is the file\u0027s bytes as base64 or a base64 data URL. Pinecone embeds every part, in order, into one vector.\n\nEach file is at most 10 MB. The model sets the other limits. \u0060gemini-embedding-2\u0060 reads JPEG, PNG and PDF; takes up to 6 images or one PDF per value, not both; takes images up to 16 megapixels (4 in a query) and 24 megapixels per value; embeds the first 6 pages of a PDF; and takes 8,192 tokens per value, files included. Text beyond that is cut from the end, or refused when \u0060truncate\u0060 is \u0060NONE\u0060.\n\nFetch and search return the value as written, with each file as \u0060{\u0022type\u0022: \u0022file\u0022, \u0022mime_type\u0022: \u0022...\u0022, \u0022sha256\u0022: \u0022...\u0022}\u0060. File bytes aren\u0027t stored, so a value read back can\u0027t be written back.",
+          "example": [
+            {
+              "text": "Vintage red bicycle, steel frame, wicker basket",
+              "type": "text"
+            },
+            {
+              "data": "/9j/4AAQSkZJRgABAQAAAQABAAD...",
+              "mime_type": "image/jpeg",
+              "type": "file"
+            }
+          ]
         },
         "parameters": {
           "$ref": "#/components/schemas/EmbedScoringParametersProperty"
