@@ -2,7 +2,7 @@
   "descriptionHash": "246B5D2075AD333C7DCD00FC409F8DD247BC1428F0995947A302301748ABB11659BF355FD6B5C003C499C1185C5C1262A0C66319F85ADB6CF1528FB23F0F4452",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "PineconeOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Pinecone.OpenApiClient",
