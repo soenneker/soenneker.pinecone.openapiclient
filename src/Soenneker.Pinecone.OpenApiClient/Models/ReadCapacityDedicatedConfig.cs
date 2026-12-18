@@ -62,7 +62,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string NodeType { get => _explicitNullValueNodeType; set { _explicitNullValueNodeType = value; AdditionalData?.Remove("node_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("node_type"); else _explicitNullProperties?.Remove("node_type"); } }
         private string _explicitNullValueNodeType = default!;
 #endif
-        /// <summary>The scaling strategy to use. Available options:- `Manual`: you set the number of replicas per shard in `manual`.- `Auto`: Pinecone moves the number of replicas per shard between the bounds in `auto`. Your organization must be enabled for replica autoscaling; otherwise the request returns `403`.Send `manual` with `Manual`, or `auto` with `Auto`. A missing block, or a block that does not match `scaling`, is rejected.</summary>
+        /// <summary>The scaling strategy to use. Available options:- `Manual`: you set the number of replicas per shard in `manual`.- `Auto`: Pinecone moves the number of replicas per shard between the bounds in `auto`.Send `manual` with `Manual`, or `auto` with `Auto`. A missing block, or a block that does not match `scaling`, is rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Scaling { get => _explicitNullValueScaling; set { _explicitNullValueScaling = value; AdditionalData?.Remove("scaling"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scaling"); else _explicitNullProperties?.Remove("scaling"); } }

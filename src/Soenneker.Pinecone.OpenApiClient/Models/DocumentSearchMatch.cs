@@ -18,6 +18,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("_clauses") is null) { _explicitNullValueClauses = default!; _explicitNullProperties?.Remove("_clauses"); }
+            else if (parseNode.GetChildNode("_clauses") is { } nullNodeClauses && nullNodeClauses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Clauses = null;
             if (parseNode.GetChildNode("_id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("_id"); }
             else if (parseNode.GetChildNode("_id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("_score") is null) { _explicitNullValueScore = default!; _explicitNullProperties?.Remove("_score"); }
@@ -26,6 +28,16 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The match&apos;s rank and score in each `score_by` clause, one entry per clause, in `score_by` order. An entry is `null` when that clause did not rank the match within its fusion window.Present only in a search with `fusion.include_scores` set to `true`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchClauseScore>? Clauses { get => _explicitNullValueClauses; set { _explicitNullValueClauses = value; AdditionalData?.Remove("_clauses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("_clauses"); else _explicitNullProperties?.Remove("_clauses"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchClauseScore>? _explicitNullValueClauses = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchClauseScore> Clauses { get => _explicitNullValueClauses; set { _explicitNullValueClauses = value; AdditionalData?.Remove("_clauses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("_clauses"); else _explicitNullProperties?.Remove("_clauses"); } }
+        private List<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchClauseScore> _explicitNullValueClauses = default!;
+#endif
         /// <summary>The unique identifier of the matched document.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -64,6 +76,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "_clauses", n => { Clauses = n.GetCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchClauseScore>(global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchClauseScore.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "_id", n => { Id = n.GetStringValue(); } },
                 { "_score", n => { Score = n.GetFloatValue(); } },
             };
@@ -75,6 +88,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Pinecone.OpenApiClient.Models.DocumentSearchClauseScore>("_clauses", Clauses);
             writer.WriteStringValue("_id", Id);
             writer.WriteFloatValue("_score", Score);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

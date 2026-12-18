@@ -9728,7 +9728,7 @@
             }
           },
           "400": {
-            "description": "Bad request. The request body included invalid request parameters, or, when configuring, requested a change that is not permitted or not supported for the index. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060 on create, a missing \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060 is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060 on create, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected.\n\nA malformed \u0060read_capacity\u0060 is rejected, and a \u0060Dedicated\u0060 request from an organization not on a paid plan returns \u0060400\u0060, even when the request sends \u0060scaling: Auto\u0060. The replica autoscaling \u0060403\u0060 applies only to a well-formed \u0060Auto\u0060 request from a paid organization.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
+            "description": "Bad request. The request body included invalid request parameters, or, when configuring, requested a change that is not permitted or not supported for the index. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060 on create, a missing \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060 is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060 on create, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected.\n\nA malformed \u0060read_capacity\u0060 is rejected, and a \u0060Dedicated\u0060 request from an organization not on a paid plan returns \u0060400\u0060, whether it sends \u0060scaling: Manual\u0060 or \u0060scaling: Auto\u0060.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10085,7 +10085,7 @@
             }
           },
           "403": {
-            "description": "Forbidden. Possible causes: the project\u0027s index quota is exhausted, a dedicated read node quota would be exceeded, or a well-formed \u0060scaling: Auto\u0060 request comes from an organization on a paid plan that is not enabled for replica autoscaling.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nReplica autoscaling is checked on any request that sends \u0060scaling: Auto\u0060.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060; the replica autoscaling refusal has code \u0060FORBIDDEN\u0060 and reason \u0060FEATURE_NOT_ENABLED\u0060. Branch on \u0060reason\u0060 to tell them apart.",
+            "description": "Forbidden. Possible causes: the project\u0027s index quota is exhausted, or a dedicated read node quota would be exceeded.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10132,20 +10132,6 @@
                         },
                         "message": "Request failed. Index my-index would use 8 dedicated read nodes (shards 2 x replicas 4), bringing project 3f2c9a7e-1b4d-4e8a-9c6f-0d5e7a2b8c41 to 104, over its limit of 100. Autoscaled indexes count at max_replicas. Lower shards or replicas, lower another index\u0027s read nodes, or contact Pinecone Support (https://support.pinecone.io) to raise the limit.",
                         "reason": "ALLOCATION_QUOTA_EXCEEDED"
-                      },
-                      "status": 403
-                    }
-                  },
-                  "autoscaling-not-enabled": {
-                    "summary": "Replica autoscaling not enabled for the organization",
-                    "value": {
-                      "error": {
-                        "code": "FORBIDDEN",
-                        "details": {
-                          "feature": "replica_autoscaling"
-                        },
-                        "message": "Replica autoscaling is not yet generally available. To use dedicated read capacity now, send \u0027scaling\u0027: \u0027Manual\u0027 with a \u0027manual\u0027 block, for example \u0027scaling\u0027: \u0027Manual\u0027, \u0027manual\u0027: {\u0027replicas\u0027: 1}. Contact https://support.pinecone.io if you believe you should have access to autoscaling.",
-                        "reason": "FEATURE_NOT_ENABLED"
                       },
                       "status": 403
                     }
@@ -11427,7 +11413,7 @@
         },
         "responses": {
           "200": {
-            "description": "The configuration change was recorded and the updated index is returned. Changes that resize the index (replicas, shards, read capacity) are applied asynchronously; poll the index \u0060status\u0060 to see when they take effect. A request whose \u0060read_capacity\u0060 matches the configuration the index was last asked for, as \u0060read_capacity.dedicated\u0060 reports it, returns \u0060200\u0060 even while read capacity is \u0060Scaling\u0060 or \u0060Migrating\u0060, subject to the other checks; for example, sending \u0060scaling: Auto\u0060 still requires an organization enabled for replica autoscaling.",
+            "description": "The configuration change was recorded and the updated index is returned. Changes that resize the index (replicas, shards, read capacity) are applied asynchronously; poll the index \u0060status\u0060 to see when they take effect. A request whose \u0060read_capacity\u0060 matches the configuration the index was last asked for, as \u0060read_capacity.dedicated\u0060 reports it, returns \u0060200\u0060 even while read capacity is \u0060Scaling\u0060 or \u0060Migrating\u0060, subject to the other checks.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11437,7 +11423,7 @@
             }
           },
           "400": {
-            "description": "Bad request. The request body included invalid request parameters, or, when configuring, requested a change that is not permitted or not supported for the index. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060 on create, a missing \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060 is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060 on create, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected.\n\nA malformed \u0060read_capacity\u0060 is rejected, and a \u0060Dedicated\u0060 request from an organization not on a paid plan returns \u0060400\u0060, even when the request sends \u0060scaling: Auto\u0060. The replica autoscaling \u0060403\u0060 applies only to a well-formed \u0060Auto\u0060 request from a paid organization.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
+            "description": "Bad request. The request body included invalid request parameters, or, when configuring, requested a change that is not permitted or not supported for the index. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060 on create, a missing \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060 is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060 on create, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected.\n\nA malformed \u0060read_capacity\u0060 is rejected, and a \u0060Dedicated\u0060 request from an organization not on a paid plan returns \u0060400\u0060, whether it sends \u0060scaling: Manual\u0060 or \u0060scaling: Auto\u0060.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11772,7 +11758,7 @@
             }
           },
           "403": {
-            "description": "Forbidden. Possible causes: the change would exceed a dedicated read node quota, a well-formed \u0060scaling: Auto\u0060 request comes from an organization on a paid plan that is not enabled for replica autoscaling, or a change to a pod-based index would exceed the project\u0027s pod quota.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nReplica autoscaling is checked on any request that sends \u0060scaling: Auto\u0060 with bounds other than the index\u0027s current ones, including one that only changes the bounds of an autoscaled index. Changing only \u0060node_type\u0060 or \u0060shards\u0060 of an autoscaled index, or resending its current bounds, is not checked.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060; the replica autoscaling refusal has code \u0060FORBIDDEN\u0060 and reason \u0060FEATURE_NOT_ENABLED\u0060. Branch on \u0060reason\u0060 to tell them apart.",
+            "description": "Forbidden. Possible causes: the change would exceed a dedicated read node quota, or a change to a pod-based index would exceed the project\u0027s pod quota.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11809,20 +11795,6 @@
                         },
                         "message": "Request failed. Index my-index would use 8 dedicated read nodes (shards 2 x replicas 4), bringing project 3f2c9a7e-1b4d-4e8a-9c6f-0d5e7a2b8c41 to 104, over its limit of 100. Autoscaled indexes count at max_replicas. Lower shards or replicas, lower another index\u0027s read nodes, or contact Pinecone Support (https://support.pinecone.io) to raise the limit.",
                         "reason": "ALLOCATION_QUOTA_EXCEEDED"
-                      },
-                      "status": 403
-                    }
-                  },
-                  "autoscaling-not-enabled": {
-                    "summary": "Replica autoscaling not enabled for the organization",
-                    "value": {
-                      "error": {
-                        "code": "FORBIDDEN",
-                        "details": {
-                          "feature": "replica_autoscaling"
-                        },
-                        "message": "Replica autoscaling is not yet generally available. To use dedicated read capacity now, send \u0027scaling\u0027: \u0027Manual\u0027 with a \u0027manual\u0027 block, for example \u0027scaling\u0027: \u0027Manual\u0027, \u0027manual\u0027: {\u0027replicas\u0027: 1}. Contact https://support.pinecone.io if you believe you should have access to autoscaling.",
-                        "reason": "FEATURE_NOT_ENABLED"
                       },
                       "status": 403
                     }
@@ -13390,7 +13362,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid, or the index cannot be converted into the requested schema. The message names the problem and how to fix it. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060, \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060, is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected. A malformed \u0060read_capacity\u0060 is rejected even when it sends \u0060scaling: Auto\u0060; the replica autoscaling \u0060403\u0060 applies only to a well-formed \u0060Auto\u0060 request.\n\nA missing source index (\u0060404\u0060) is reported before \u0060read_capacity\u0060 is checked.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
+            "description": "The request is invalid, or the index cannot be converted into the requested schema. The message names the problem and how to fix it. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060, \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060, is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected. A malformed \u0060read_capacity\u0060 is rejected even when it sends \u0060scaling: Auto\u0060.\n\nA missing source index (\u0060404\u0060) is reported before \u0060read_capacity\u0060 is checked.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13737,7 +13709,7 @@
             }
           },
           "403": {
-            "description": "Forbidden. Possible causes: the API key lacks the permission to create indexes, the project\u0027s index quota is exhausted, a dedicated read node quota would be exceeded (an \u0060Auto\u0060 target counts at \u0060max_replicas\u0060 multiplied by \u0060shards\u0060), the organization is on the Starter or Builder plan, where index conversion isn\u0027t available, or \u0060read_capacity\u0060 sends \u0060scaling: Auto\u0060 and the organization is not enabled for replica autoscaling.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060; the replica autoscaling refusal has code \u0060FORBIDDEN\u0060 and reason \u0060FEATURE_NOT_ENABLED\u0060. Branch on \u0060reason\u0060 to tell them apart.",
+            "description": "Forbidden. Possible causes: the API key lacks the permission to create indexes, the project\u0027s index quota is exhausted, a dedicated read node quota would be exceeded (an \u0060Auto\u0060 target counts at \u0060max_replicas\u0060 multiplied by \u0060shards\u0060), or the organization is on the Starter or Builder plan, where index conversion isn\u0027t available.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13804,20 +13776,6 @@
                       "error": {
                         "code": "PERMISSION_DENIED",
                         "message": "Index conversion isn\u0027t available on the Starter plan. Upgrade to Standard or Enterprise to convert indexes: https://app.pinecone.io/organizations/-/settings/billing/plans"
-                      },
-                      "status": 403
-                    }
-                  },
-                  "autoscaling-not-enabled": {
-                    "summary": "Replica autoscaling not enabled for the organization",
-                    "value": {
-                      "error": {
-                        "code": "FORBIDDEN",
-                        "details": {
-                          "feature": "replica_autoscaling"
-                        },
-                        "message": "Replica autoscaling is not yet generally available. To use dedicated read capacity now, send \u0027scaling\u0027: \u0027Manual\u0027 with a \u0027manual\u0027 block, for example \u0027scaling\u0027: \u0027Manual\u0027, \u0027manual\u0027: {\u0027replicas\u0027: 1}. Contact https://support.pinecone.io if you believe you should have access to autoscaling.",
-                        "reason": "FEATURE_NOT_ENABLED"
                       },
                       "status": 403
                     }
@@ -14141,7 +14099,7 @@
             }
           },
           "400": {
-            "description": "Bad request. The request body included invalid request parameters. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060, \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060, is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected. A malformed \u0060read_capacity\u0060 is rejected even when it sends \u0060scaling: Auto\u0060; the replica autoscaling \u0060403\u0060 applies only to a well-formed \u0060Auto\u0060 request.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
+            "description": "Bad request. The request body included invalid request parameters. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060, \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060, is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected. A malformed \u0060read_capacity\u0060 is rejected even when it sends \u0060scaling: Auto\u0060.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14428,7 +14386,7 @@
             }
           },
           "403": {
-            "description": "Forbidden. Possible causes: the project\u0027s index quota is exhausted, a dedicated read node quota would be exceeded, or a well-formed \u0060scaling: Auto\u0060 request comes from an organization on a paid plan that is not enabled for replica autoscaling.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nReplica autoscaling is checked on any request that sends \u0060scaling: Auto\u0060.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060; the replica autoscaling refusal has code \u0060FORBIDDEN\u0060 and reason \u0060FEATURE_NOT_ENABLED\u0060. Branch on \u0060reason\u0060 to tell them apart.",
+            "description": "Forbidden. Possible causes: the project\u0027s index quota is exhausted, or a dedicated read node quota would be exceeded.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14475,20 +14433,6 @@
                         },
                         "message": "Request failed. Index my-index would use 8 dedicated read nodes (shards 2 x replicas 4), bringing project 3f2c9a7e-1b4d-4e8a-9c6f-0d5e7a2b8c41 to 104, over its limit of 100. Autoscaled indexes count at max_replicas. Lower shards or replicas, lower another index\u0027s read nodes, or contact Pinecone Support (https://support.pinecone.io) to raise the limit.",
                         "reason": "ALLOCATION_QUOTA_EXCEEDED"
-                      },
-                      "status": 403
-                    }
-                  },
-                  "autoscaling-not-enabled": {
-                    "summary": "Replica autoscaling not enabled for the organization",
-                    "value": {
-                      "error": {
-                        "code": "FORBIDDEN",
-                        "details": {
-                          "feature": "replica_autoscaling"
-                        },
-                        "message": "Replica autoscaling is not yet generally available. To use dedicated read capacity now, send \u0027scaling\u0027: \u0027Manual\u0027 with a \u0027manual\u0027 block, for example \u0027scaling\u0027: \u0027Manual\u0027, \u0027manual\u0027: {\u0027replicas\u0027: 1}. Contact https://support.pinecone.io if you believe you should have access to autoscaling.",
-                        "reason": "FEATURE_NOT_ENABLED"
                       },
                       "status": 403
                     }
@@ -15390,7 +15334,7 @@
             }
           },
           "400": {
-            "description": "Bad request. The request body included invalid request parameters, or the requested \u0060read_capacity\u0060 cannot hold the backup. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060, \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060, is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected. A malformed \u0060read_capacity\u0060 is rejected even when it sends \u0060scaling: Auto\u0060; the replica autoscaling \u0060403\u0060 applies only to a well-formed \u0060Auto\u0060 request.\n\nA missing backup (\u0060404\u0060) or a backup that has not completed (\u0060412\u0060) is reported before \u0060read_capacity\u0060 is checked.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
+            "description": "Bad request. The request body included invalid request parameters, or the requested \u0060read_capacity\u0060 cannot hold the backup. The examples below are common cases, not a complete list.\n\nFor \u0060read_capacity\u0060 with \u0060mode: Dedicated\u0060, \u0060scaling\u0060 must be sent with its matching block (\u0060manual\u0060 with \u0060Manual\u0060, \u0060auto\u0060 with \u0060Auto\u0060), \u0060shards\u0060 goes beside \u0060scaling\u0060 rather than inside \u0060manual\u0060, and the \u0060auto\u0060 bounds must satisfy \u00601 \u003C= min_replicas \u003C max_replicas\u0060. A missing \u0060dedicated.shards\u0060, \u0060manual.replicas\u0060 or \u0060auto\u0060 bound, or an unknown or misplaced key in \u0060read_capacity\u0060, \u0060dedicated\u0060, \u0060manual\u0060 or \u0060auto\u0060, is rejected with an error that names the field. A missing \u0060node_type\u0060 or \u0060scaling\u0060, or a \u0060node_type\u0060 or \u0060scaling\u0060 value not listed, is also rejected. A malformed \u0060read_capacity\u0060 is rejected even when it sends \u0060scaling: Auto\u0060.\n\nA missing backup (\u0060404\u0060) or a backup that has not completed (\u0060412\u0060) is reported before \u0060read_capacity\u0060 is checked.\n\nWhen the request can\u0027t be read or validated, the server returns \u0060400\u0060 or \u0060422\u0060, and the body is an \u0060ErrorResponse\u0060 or plain text.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15697,7 +15641,7 @@
             }
           },
           "403": {
-            "description": "Forbidden. Possible causes: the project\u0027s index quota is exhausted, a dedicated read node quota would be exceeded, or a well-formed \u0060scaling: Auto\u0060 request comes from an organization on a paid plan that is not enabled for replica autoscaling.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nReplica autoscaling is checked on any request that sends \u0060scaling: Auto\u0060.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060; the replica autoscaling refusal has code \u0060FORBIDDEN\u0060 and reason \u0060FEATURE_NOT_ENABLED\u0060. Branch on \u0060reason\u0060 to tell them apart.",
+            "description": "Forbidden. Possible causes: the project\u0027s index quota is exhausted, or a dedicated read node quota would be exceeded.\n\nDedicated read node quotas count an \u0060Auto\u0060 index at its ceiling, \u0060max_replicas\u0060 multiplied by \u0060shards\u0060, both for the index in the request and for other autoscaled indexes in the project.\n\nA dedicated read node quota refusal has code \u0060RESOURCE_EXHAUSTED\u0060 and reason \u0060ALLOCATION_QUOTA_EXCEEDED\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15744,20 +15688,6 @@
                         },
                         "message": "Request failed. Index my-index would use 8 dedicated read nodes (shards 2 x replicas 4), bringing project 3f2c9a7e-1b4d-4e8a-9c6f-0d5e7a2b8c41 to 104, over its limit of 100. Autoscaled indexes count at max_replicas. Lower shards or replicas, lower another index\u0027s read nodes, or contact Pinecone Support (https://support.pinecone.io) to raise the limit.",
                         "reason": "ALLOCATION_QUOTA_EXCEEDED"
-                      },
-                      "status": 403
-                    }
-                  },
-                  "autoscaling-not-enabled": {
-                    "summary": "Replica autoscaling not enabled for the organization",
-                    "value": {
-                      "error": {
-                        "code": "FORBIDDEN",
-                        "details": {
-                          "feature": "replica_autoscaling"
-                        },
-                        "message": "Replica autoscaling is not yet generally available. To use dedicated read capacity now, send \u0027scaling\u0027: \u0027Manual\u0027 with a \u0027manual\u0027 block, for example \u0027scaling\u0027: \u0027Manual\u0027, \u0027manual\u0027: {\u0027replicas\u0027: 1}. Contact https://support.pinecone.io if you believe you should have access to autoscaling.",
-                        "reason": "FEATURE_NOT_ENABLED"
                       },
                       "status": 403
                     }
@@ -21779,6 +21709,49 @@
                         "embed_total_tokens": 6,
                         "model_transfer_bytes": 183412,
                         "read_units": 1
+                      }
+                    }
+                  },
+                  "fusion_include_scores": {
+                    "summary": "A fused search with \u0060fusion.include_scores\u0060, returning each match\u0027s rank and score in every clause",
+                    "description": "The response to a search whose \u0060score_by\u0060 is a \u0060text\u0060 clause then an \u0060embed\u0060 clause, fused with \u0060rank_constant: 60\u0060, equal weights and \u0060include_scores: true\u0060. \u0060doc-7\u0060 ranked first in both clauses, so its \u0060_score\u0060 is \u00601/61 \u002B 1/61\u0060. \u0060doc-2\u0060 ranked third by \u0060text\u0060 and second by \u0060embed\u0060, so its \u0060_score\u0060 is \u00601/63 \u002B 1/62\u0060. A clause that didn\u0027t rank a match within its fusion window would have a \u0060null\u0060 entry instead.",
+                    "value": {
+                      "matches": [
+                        {
+                          "_clauses": [
+                            {
+                              "rank": 1,
+                              "score": 9.84
+                            },
+                            {
+                              "rank": 1,
+                              "score": 0.8912
+                            }
+                          ],
+                          "_id": "doc-7",
+                          "_score": 0.032786883,
+                          "title": "Introduction to Machine Learning"
+                        },
+                        {
+                          "_clauses": [
+                            {
+                              "rank": 3,
+                              "score": 6.12
+                            },
+                            {
+                              "rank": 2,
+                              "score": 0.8457
+                            }
+                          ],
+                          "_id": "doc-2",
+                          "_score": 0.032002047,
+                          "title": "Neural Networks Explained"
+                        }
+                      ],
+                      "namespace": "my-namespace",
+                      "usage": {
+                        "embed_total_tokens": 6,
+                        "read_units": 2
                       }
                     }
                   }
@@ -34129,7 +34102,7 @@
           },
           "scaling": {
             "type": "string",
-            "description": "The scaling strategy to use. Available options:\n- \u0060Manual\u0060: you set the number of replicas per shard in \u0060manual\u0060.\n- \u0060Auto\u0060: Pinecone moves the number of replicas per shard between the bounds in \u0060auto\u0060. Your organization must be enabled for replica autoscaling; otherwise the request returns \u0060403\u0060.\n\nSend \u0060manual\u0060 with \u0060Manual\u0060, or \u0060auto\u0060 with \u0060Auto\u0060. A missing block, or a block that does not match \u0060scaling\u0060, is rejected.",
+            "description": "The scaling strategy to use. Available options:\n- \u0060Manual\u0060: you set the number of replicas per shard in \u0060manual\u0060.\n- \u0060Auto\u0060: Pinecone moves the number of replicas per shard between the bounds in \u0060auto\u0060.\n\nSend \u0060manual\u0060 with \u0060Manual\u0060, or \u0060auto\u0060 with \u0060Auto\u0060. A missing block, or a block that does not match \u0060scaling\u0060, is rejected.",
             "x-enum": [
               "Manual",
               "Auto"
@@ -34194,7 +34167,7 @@
           },
           "scaling": {
             "type": "string",
-            "description": "The scaling strategy: \u0060Manual\u0060 or \u0060Auto\u0060. Sending \u0060Auto\u0060, to turn autoscaling on or to change its bounds, requires an organization enabled for replica autoscaling; otherwise the request returns \u0060403\u0060.",
+            "description": "The scaling strategy: \u0060Manual\u0060 or \u0060Auto\u0060.",
             "x-enum": [
               "Manual",
               "Auto"
@@ -36391,7 +36364,7 @@
             "items": {
               "$ref": "#/components/schemas/DocumentScoringMethod"
             },
-            "description": "The scoring clauses used to rank documents.\n\nOne clause of any type is always valid. Without \u0060fusion\u0060, several clauses can be combined only when every clause is \u0060text\u0060 or \u0060query_string\u0060, and their scores are summed into one ranking; a \u0060dense_vector\u0060, \u0060sparse_vector\u0060, \u0060embed\u0060, or \u0060sparse_embed\u0060 clause combined with any other clause is rejected with \u0060400\u0060. With \u0060fusion\u0060, clauses of any types are ranked separately and their rankings are fused; \u0060fusion\u0060 takes at least 2 clauses and, unless Pinecone Support has raised the limit for the index, at most 3."
+            "description": "The scoring clauses used to rank documents.\n\nOne clause of any type is always valid. Without \u0060fusion\u0060, several clauses can be combined only when every clause is \u0060text\u0060 or \u0060query_string\u0060, and their scores are summed into one ranking; a \u0060dense_vector\u0060, \u0060sparse_vector\u0060, \u0060embed\u0060, or \u0060sparse_embed\u0060 clause combined with any other clause is rejected with \u0060400\u0060. With \u0060fusion\u0060, clauses of any types are ranked separately and their rankings are fused; \u0060fusion\u0060 takes at least 2 clauses and, unless Pinecone Support has raised the limit for the index, at most 5 on an on-demand index or 10 on a dedicated (DRN) index."
           },
           "fusion": {
             "$ref": "#/components/schemas/DocumentSearchFusion"
@@ -36470,9 +36443,15 @@
           },
           "clauses": {
             "$ref": "#/components/schemas/DocumentSearchFusionClausesProperty"
+          },
+          "include_scores": {
+            "type": "boolean",
+            "description": "Whether each match also returns \u0060_clauses\u0060, its rank and score in every \u0060score_by\u0060 clause. Use it to see how each clause contributed to a match\u0027s fused \u0060_score\u0060. Defaults to \u0060false\u0060.",
+            "default": false,
+            "example": true
           }
         },
-        "description": "How a search combines the rankings of several \u0060score_by\u0060 clauses. Each clause ranks documents on its own, and the fused ranking orders documents by the sum, over the clauses that returned them, of \u0060weight / (rank_constant \u002B rank)\u0060, where \u0060rank\u0060 is the document\u0027s 1-based position in that clause\u0027s ranking. A document\u0027s \u0060_score\u0060 is that sum.\n\n\u0060fusion\u0060 needs at least 2 \u0060score_by\u0060 clauses and, unless Pinecone Support has raised the limit for the index, at most 3; other counts are rejected with \u0060400\u0060.\n\nUnknown properties are rejected with \u0060400\u0060. For optional properties (\u0060rank_constant\u0060, \u0060window\u0060, and \u0060clauses\u0060), \u0060null\u0060 is treated as omission.\n\nA valid fused search returns \u0060412\u0060 where rank fusion is disabled. Request validation can return \u0060400\u0060 before the availability check. When retrying with several \u0060text\u0060 or \u0060query_string\u0060 clauses, remove \u0060fusion\u0060 and all clause aliases.",
+        "description": "How a search combines the rankings of several \u0060score_by\u0060 clauses. Each clause ranks documents on its own, and the fused ranking orders documents by the sum, over the clauses that returned them, of \u0060weight / (rank_constant \u002B rank)\u0060, where \u0060rank\u0060 is the document\u0027s 1-based position in that clause\u0027s ranking. A document\u0027s \u0060_score\u0060 is that sum.\n\n\u0060fusion\u0060 needs at least 2 \u0060score_by\u0060 clauses and, unless Pinecone Support has raised the limit for the index, at most 5 on an on-demand index or 10 on a dedicated (DRN) index; other counts are rejected with \u0060400\u0060.\n\nUnknown properties are rejected with \u0060400\u0060. For optional properties (\u0060rank_constant\u0060, \u0060window\u0060, and \u0060clauses\u0060), \u0060null\u0060 is treated as omission.\n\nA valid fused search returns \u0060412\u0060 where rank fusion is disabled. Request validation can return \u0060400\u0060 before the availability check. When retrying with several \u0060text\u0060 or \u0060query_string\u0060 clauses, remove \u0060fusion\u0060 and all clause aliases.",
         "example": {
           "clauses": {
             "lexical": {
@@ -36508,6 +36487,35 @@
         "example": {
           "weight": 2,
           "window": 200
+        }
+      },
+      "DocumentSearchClauseScore": {
+        "required": [
+          "rank",
+          "score"
+        ],
+        "type": "object",
+        "properties": {
+          "rank": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "The match\u0027s 1-based position in this clause\u0027s ranking. This is the \u0060rank\u0060 used to compute the fused \u0060_score\u0060.",
+            "format": "int32",
+            "example": 2
+          },
+          "score": {
+            "type": "number",
+            "description": "The match\u0027s score from this clause alone, such as a BM25 score or a vector similarity. \u0060null\u0060 when the score is not a finite number.",
+            "format": "float",
+            "nullable": true,
+            "example": 7.61
+          }
+        },
+        "description": "A match\u0027s rank and score in one \u0060score_by\u0060 clause of a fused search, returned in \u0060_clauses\u0060 when \u0060fusion.include_scores\u0060 is \u0060true\u0060. \u0060null\u0060 when the clause did not rank the match within its fusion window.",
+        "nullable": true,
+        "example": {
+          "rank": 2,
+          "score": 7.61
         }
       },
       "DocumentSearchUsage": {
@@ -36570,6 +36578,23 @@
             "description": "The similarity score of the matched document. In a search with \u0060fusion\u0060, the fused score described in \u0060fusion\u0060. \u0060null\u0060 when the score is not a finite number, which can happen for dense vectors of very large magnitude.",
             "format": "float",
             "nullable": true
+          },
+          "_clauses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentSearchClauseScore"
+            },
+            "description": "The match\u0027s rank and score in each \u0060score_by\u0060 clause, one entry per clause, in \u0060score_by\u0060 order. An entry is \u0060null\u0060 when that clause did not rank the match within its fusion window.\n\nPresent only in a search with \u0060fusion.include_scores\u0060 set to \u0060true\u0060.",
+            "example": [
+              {
+                "rank": 2,
+                "score": 7.61
+              },
+              {
+                "rank": 5,
+                "score": 0.8457
+              }
+            ]
           }
         },
         "additionalProperties": {},
@@ -46961,7 +46986,7 @@
       },
       "DbControl202610ErrorResponseErrorDetailsProperty": {
         "type": "object",
-        "description": "Machine-readable facts about the error, as an object. Its values are never \u0060null\u0060; a key with no value is left out. On API version 2026-10 and later it is set alongside \u0060reason\u0060, and may include the keys documented for that reason; more may be added, so ignore keys you don\u0027t recognize. This field is not guaranteed to be present. Keys the current reasons set:\n- \u0060api_version\u0060: the API version of the request.\n- \u0060minimum_api_version\u0060: the earliest generally available API version that can act on the resource, in the form used by the \u0060X-Pinecone-Api-Version\u0060 header. Every later generally available API version can too. Left out when no generally available API version can.\n- \u0060preview_api_version\u0060: the earliest early-access API version that can act on the resource, in the same form. Left out when no early-access API version can. Set independently of \u0060minimum_api_version\u0060; both may be set.\n- \u0060field_path\u0060: the dotted JSON path of the request field the error is about, from the request body\u0027s root, such as \u0060read_capacity.dedicated.auto.max_replicas\u0060.\n- \u0060expected_type\u0060: the JSON type the field takes: \u0060string\u0060, \u0060integer\u0060, \u0060number\u0060, \u0060boolean\u0060, \u0060array\u0060, \u0060object\u0060 or \u0060null\u0060.\n- \u0060actual_type\u0060: the JSON type the request sent, named as in \u0060expected_type\u0060.\n- \u0060actual_value\u0060: the value the request sent in \u0060field_path\u0060.\n- \u0060minimum\u0060: the smallest value the field takes, inclusive.\n- \u0060maximum\u0060: the largest value the field takes, inclusive.\n- \u0060related_field_path\u0060: the dotted JSON path of the field that \u0060field_path\u0060 conflicts with.\n- \u0060relation\u0060: how \u0060field_path\u0060 must relate to \u0060related_field_path\u0060: \u0060greater_than\u0060, or \u0060excluded_by\u0060 when the value of \u0060related_field_path\u0060 rules \u0060field_path\u0060 out.\n- \u0060related_value\u0060: the value of \u0060related_field_path\u0060.\n- \u0060quota\u0060: the quota\u0027s name: \u0060dedicated_read_nodes_per_index\u0060 or \u0060dedicated_read_nodes_per_project\u0060. More may be added.\n- \u0060limit\u0060: the quota\u0027s limit, in the unit \u0060quota\u0060 counts.\n- \u0060requested\u0060: the total \u0060quota\u0060 would count once the request is applied, in the same unit as \u0060limit\u0060. For a per-project quota it includes the project\u0027s other indexes.\n- \u0060index\u0060: the name of the index the request creates or changes.\n- \u0060feature\u0060: the name of the feature the organization isn\u0027t entitled to, such as \u0060replica_autoscaling\u0060."
+        "description": "Machine-readable facts about the error, as an object. Its values are never \u0060null\u0060; a key with no value is left out. On API version 2026-10 and later it is set alongside \u0060reason\u0060, and may include the keys documented for that reason; more may be added, so ignore keys you don\u0027t recognize. This field is not guaranteed to be present. Keys the current reasons set:\n- \u0060api_version\u0060: the API version of the request.\n- \u0060minimum_api_version\u0060: the earliest generally available API version that can act on the resource, in the form used by the \u0060X-Pinecone-Api-Version\u0060 header. Every later generally available API version can too. Left out when no generally available API version can.\n- \u0060preview_api_version\u0060: the earliest early-access API version that can act on the resource, in the same form. Left out when no early-access API version can. Set independently of \u0060minimum_api_version\u0060; both may be set.\n- \u0060field_path\u0060: the dotted JSON path of the request field the error is about, from the request body\u0027s root, such as \u0060read_capacity.dedicated.auto.max_replicas\u0060.\n- \u0060expected_type\u0060: the JSON type the field takes: \u0060string\u0060, \u0060integer\u0060, \u0060number\u0060, \u0060boolean\u0060, \u0060array\u0060, \u0060object\u0060 or \u0060null\u0060.\n- \u0060actual_type\u0060: the JSON type the request sent, named as in \u0060expected_type\u0060.\n- \u0060actual_value\u0060: the value the request sent in \u0060field_path\u0060.\n- \u0060minimum\u0060: the smallest value the field takes, inclusive.\n- \u0060maximum\u0060: the largest value the field takes, inclusive.\n- \u0060related_field_path\u0060: the dotted JSON path of the field that \u0060field_path\u0060 conflicts with.\n- \u0060relation\u0060: how \u0060field_path\u0060 must relate to \u0060related_field_path\u0060: \u0060greater_than\u0060, or \u0060excluded_by\u0060 when the value of \u0060related_field_path\u0060 rules \u0060field_path\u0060 out.\n- \u0060related_value\u0060: the value of \u0060related_field_path\u0060.\n- \u0060quota\u0060: the quota\u0027s name: \u0060dedicated_read_nodes_per_index\u0060 or \u0060dedicated_read_nodes_per_project\u0060. More may be added.\n- \u0060limit\u0060: the quota\u0027s limit, in the unit \u0060quota\u0060 counts.\n- \u0060requested\u0060: the total \u0060quota\u0060 would count once the request is applied, in the same unit as \u0060limit\u0060. For a per-project quota it includes the project\u0027s other indexes.\n- \u0060index\u0060: the name of the index the request creates or changes.\n- \u0060feature\u0060: the name of the feature the organization isn\u0027t entitled to."
       },
       "SearchRecordsRequestQueryFilterProperty": {
         "type": "object",
@@ -52023,7 +52048,7 @@
     },
     "DbControl202610ErrorResponseErrorDetails": {
       "type": "object",
-      "description": "Machine-readable facts about the error, as an object. Its values are never \u0060null\u0060; a key with no value is left out. On API version 2026-10 and later it is set alongside \u0060reason\u0060, and may include the keys documented for that reason; more may be added, so ignore keys you don\u0027t recognize. This field is not guaranteed to be present. Keys the current reasons set:\n- \u0060api_version\u0060: the API version of the request.\n- \u0060minimum_api_version\u0060: the earliest generally available API version that can act on the resource, in the form used by the \u0060X-Pinecone-Api-Version\u0060 header. Every later generally available API version can too. Left out when no generally available API version can.\n- \u0060preview_api_version\u0060: the earliest early-access API version that can act on the resource, in the same form. Left out when no early-access API version can. Set independently of \u0060minimum_api_version\u0060; both may be set.\n- \u0060field_path\u0060: the dotted JSON path of the request field the error is about, from the request body\u0027s root, such as \u0060read_capacity.dedicated.auto.max_replicas\u0060.\n- \u0060expected_type\u0060: the JSON type the field takes: \u0060string\u0060, \u0060integer\u0060, \u0060number\u0060, \u0060boolean\u0060, \u0060array\u0060, \u0060object\u0060 or \u0060null\u0060.\n- \u0060actual_type\u0060: the JSON type the request sent, named as in \u0060expected_type\u0060.\n- \u0060actual_value\u0060: the value the request sent in \u0060field_path\u0060.\n- \u0060minimum\u0060: the smallest value the field takes, inclusive.\n- \u0060maximum\u0060: the largest value the field takes, inclusive.\n- \u0060related_field_path\u0060: the dotted JSON path of the field that \u0060field_path\u0060 conflicts with.\n- \u0060relation\u0060: how \u0060field_path\u0060 must relate to \u0060related_field_path\u0060: \u0060greater_than\u0060, or \u0060excluded_by\u0060 when the value of \u0060related_field_path\u0060 rules \u0060field_path\u0060 out.\n- \u0060related_value\u0060: the value of \u0060related_field_path\u0060.\n- \u0060quota\u0060: the quota\u0027s name: \u0060dedicated_read_nodes_per_index\u0060 or \u0060dedicated_read_nodes_per_project\u0060. More may be added.\n- \u0060limit\u0060: the quota\u0027s limit, in the unit \u0060quota\u0060 counts.\n- \u0060requested\u0060: the total \u0060quota\u0060 would count once the request is applied, in the same unit as \u0060limit\u0060. For a per-project quota it includes the project\u0027s other indexes.\n- \u0060index\u0060: the name of the index the request creates or changes.\n- \u0060feature\u0060: the name of the feature the organization isn\u0027t entitled to, such as \u0060replica_autoscaling\u0060."
+      "description": "Machine-readable facts about the error, as an object. Its values are never \u0060null\u0060; a key with no value is left out. On API version 2026-10 and later it is set alongside \u0060reason\u0060, and may include the keys documented for that reason; more may be added, so ignore keys you don\u0027t recognize. This field is not guaranteed to be present. Keys the current reasons set:\n- \u0060api_version\u0060: the API version of the request.\n- \u0060minimum_api_version\u0060: the earliest generally available API version that can act on the resource, in the form used by the \u0060X-Pinecone-Api-Version\u0060 header. Every later generally available API version can too. Left out when no generally available API version can.\n- \u0060preview_api_version\u0060: the earliest early-access API version that can act on the resource, in the same form. Left out when no early-access API version can. Set independently of \u0060minimum_api_version\u0060; both may be set.\n- \u0060field_path\u0060: the dotted JSON path of the request field the error is about, from the request body\u0027s root, such as \u0060read_capacity.dedicated.auto.max_replicas\u0060.\n- \u0060expected_type\u0060: the JSON type the field takes: \u0060string\u0060, \u0060integer\u0060, \u0060number\u0060, \u0060boolean\u0060, \u0060array\u0060, \u0060object\u0060 or \u0060null\u0060.\n- \u0060actual_type\u0060: the JSON type the request sent, named as in \u0060expected_type\u0060.\n- \u0060actual_value\u0060: the value the request sent in \u0060field_path\u0060.\n- \u0060minimum\u0060: the smallest value the field takes, inclusive.\n- \u0060maximum\u0060: the largest value the field takes, inclusive.\n- \u0060related_field_path\u0060: the dotted JSON path of the field that \u0060field_path\u0060 conflicts with.\n- \u0060relation\u0060: how \u0060field_path\u0060 must relate to \u0060related_field_path\u0060: \u0060greater_than\u0060, or \u0060excluded_by\u0060 when the value of \u0060related_field_path\u0060 rules \u0060field_path\u0060 out.\n- \u0060related_value\u0060: the value of \u0060related_field_path\u0060.\n- \u0060quota\u0060: the quota\u0027s name: \u0060dedicated_read_nodes_per_index\u0060 or \u0060dedicated_read_nodes_per_project\u0060. More may be added.\n- \u0060limit\u0060: the quota\u0027s limit, in the unit \u0060quota\u0060 counts.\n- \u0060requested\u0060: the total \u0060quota\u0060 would count once the request is applied, in the same unit as \u0060limit\u0060. For a per-project quota it includes the project\u0027s other indexes.\n- \u0060index\u0060: the name of the index the request creates or changes.\n- \u0060feature\u0060: the name of the feature the organization isn\u0027t entitled to."
     },
     "SearchRecordsRequestQueryFilter": {
       "type": "object",
