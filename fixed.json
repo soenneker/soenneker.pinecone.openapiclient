@@ -21460,7 +21460,7 @@
           "Document Operations"
         ],
         "summary": "Search documents",
-        "description": "Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to a query that Pinecone embeds with a field\u0027s own model).\n\nOn a \u0060media\u0060 field, an \u0060embed\u0060 scoring method\u0027s query can be text, a file such as an image or a PDF, or a list of text and files, embedded into one vector.\n\nReturns the top-k most similar documents along with their scores and requested fields.\n\nTo combine clauses of different types, such as a \u0060text\u0060 clause and an \u0060embed\u0060 clause, set \u0060fusion\u0060 to fuse their rankings. A valid fused search returns \u0060412\u0060 where rank fusion is disabled. Request validation can return \u0060400\u0060 before the availability check.",
+        "description": "Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to a query that Pinecone embeds with a field\u0027s own model).\n\nOn a \u0060media\u0060 field, an \u0060embed\u0060 scoring method\u0027s query can be text, a file such as an image or a PDF, or a list of text and files, embedded into one vector.\n\nReturns the top-k most similar documents along with their scores and requested fields.\n\nTo combine clauses of different types, such as a \u0060text\u0060 clause and an \u0060embed\u0060 clause, set \u0060fusion\u0060 to fuse their rankings.",
         "operationId": "DbData202610SearchDocuments",
         "parameters": [
           {
@@ -21806,28 +21806,6 @@
               "text/plain": {
                 "schema": {
                   "$ref": "#/components/schemas/DbData202610SearchDocuments401PlainResponseSchemaError"
-                }
-              }
-            }
-          },
-          "412": {
-            "description": "A valid fused search was sent to an index where rank fusion is disabled. Request validation can return \u0060400\u0060 before the availability check. To retry, remove \u0060fusion\u0060 and search with one \u0060score_by\u0060 clause. To retry with several clauses, keep only \u0060text\u0060 or \u0060query_string\u0060 clauses and remove \u0060fusion\u0060 and all clause aliases.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DbData202610ErrorResponse"
-                },
-                "examples": {
-                  "fusion-not-enabled": {
-                    "summary": "Rank fusion is not enabled.",
-                    "value": {
-                      "error": {
-                        "code": "FAILED_PRECONDITION",
-                        "message": "Rank fusion (\u0027fusion\u0027 in a document search) is not enabled for this index yet. Remove \u0027fusion\u0027 and search with a single \u0027score_by\u0027 clause, or with only \u0027text\u0027 and \u0027query_string\u0027 clauses."
-                      },
-                      "status": 412
-                    }
-                  }
                 }
               }
             }
@@ -27850,7 +27828,7 @@
           "Query"
         ],
         "summary": "Run one KnowQL query turn",
-        "description": "Send \u0060ask\u0060 and, on a new session, a \u0060scope\u0060 of 1\u201310 contexts; continue an existing one with \u0060session_id\u0060 or \u0060previous_query_id\u0060. Scoped search contexts must be curated, and a scope may not mix work and search contexts. Read the answer from \u0060output[].content[].text\u0060.\n\nOn a new session, \u0060filter\u0060 pins a metadata filter that every turn runs under. Nexus ignores unknown request fields, so a misspelled \u0060filter\u0060 starts an unfiltered session.\n\n\u0060stream\u0060 and \u0060background\u0060 are mutually exclusive. \u0060background: true\u0060 returns \u0060202\u0060 with an \u0060in_progress\u0060 query to poll. \u0060stream: true\u0060 emits an SSE stream whose \u0060event:\u0060 names are the event \u0060type\u0060 (see \u0060QueryEvent\u0060), closed by a final \u0060query\u0060 frame carrying the whole turn:\n\n\u0060\u0060\u0060 id: 1 event: response.created data: {\u0022type\u0022:\u0022response.created\u0022,\u0022query_id\u0022:\u0022qry_8b3d5f1a\u0022,\u0022session_id\u0022:\u0022ses_4f9c1e2a\u0022}\n\nid: 2 event: response.output_text.delta data: {\u0022type\u0022:\u0022response.output_text.delta\u0022,\u0022query_id\u0022:\u0022qry_8b3d5f1a\u0022,\u0022delta\u0022:\u0022Revenue grew 12%...\u0022}\n\nid: 3 event: response.completed data: {\u0022type\u0022:\u0022response.completed\u0022,\u0022query_id\u0022:\u0022qry_8b3d5f1a\u0022}\n\nevent: query data: {\u0022id\u0022:\u0022qry_8b3d5f1a\u0022,\u0022object\u0022:\u0022query\u0022,\u0022status\u0022:\u0022completed\u0022,\u0022output\u0022:[...]} \u0060\u0060\u0060",
+        "description": "Run one turn of a KnowQL query. Start a session with \u0060ask\u0060 and \u0060scope\u0060, or continue one with \u0060session_id\u0060 or \u0060previous_query_id\u0060. Read the answer from \u0060output[].content[].text\u0060.",
         "operationId": "NexusData202610Query",
         "parameters": [
           {
@@ -32193,13 +32171,20 @@
           },
           "status": {
             "type": "string",
-            "description": "Current status of the backup.",
+            "description": "Current status of the backup. \u0060Scheduled\u0060 means a backup schedule has queued the backup and it has not started yet; it begins at \u0060scheduled_execution_at\u0060.",
             "x-enum": [
+              "Scheduled",
               "Initializing",
               "Ready",
               "InitializationFailed"
             ],
             "example": "Ready"
+          },
+          "scheduled_execution_at": {
+            "type": "string",
+            "description": "Present when \u0060status\u0060 is \u0060Scheduled\u0060. RFC 3339 timestamp when the backup is planned to run.",
+            "format": "date-time",
+            "example": "2026-04-04T06:00:00\u002B00:00"
           },
           "cloud": {
             "type": "string",
@@ -32245,7 +32230,7 @@
             "example": "2025-02-04T10:30:00Z"
           }
         },
-        "description": "The BackupModel describes the configuration and status of a Pinecone backup."
+        "description": "The BackupModel describes the configuration and status of a Pinecone backup. When \u0060status\u0060 is \u0060Scheduled\u0060, \u0060scheduled_execution_at\u0060 is set to the planned run time."
       },
       "BackupScheduleHistoryItem": {
         "required": [
@@ -36451,7 +36436,7 @@
             "example": true
           }
         },
-        "description": "How a search combines the rankings of several \u0060score_by\u0060 clauses. Each clause ranks documents on its own, and the fused ranking orders documents by the sum, over the clauses that returned them, of \u0060weight / (rank_constant \u002B rank)\u0060, where \u0060rank\u0060 is the document\u0027s 1-based position in that clause\u0027s ranking. A document\u0027s \u0060_score\u0060 is that sum.\n\n\u0060fusion\u0060 needs at least 2 \u0060score_by\u0060 clauses and, unless Pinecone Support has raised the limit for the index, at most 5 on an on-demand index or 10 on a dedicated (DRN) index; other counts are rejected with \u0060400\u0060.\n\nUnknown properties are rejected with \u0060400\u0060. For optional properties (\u0060rank_constant\u0060, \u0060window\u0060, and \u0060clauses\u0060), \u0060null\u0060 is treated as omission.\n\nA valid fused search returns \u0060412\u0060 where rank fusion is disabled. Request validation can return \u0060400\u0060 before the availability check. When retrying with several \u0060text\u0060 or \u0060query_string\u0060 clauses, remove \u0060fusion\u0060 and all clause aliases.",
+        "description": "How a search combines the rankings of several \u0060score_by\u0060 clauses. Each clause ranks documents on its own, and the fused ranking orders documents by the sum, over the clauses that returned them, of \u0060weight / (rank_constant \u002B rank)\u0060, where \u0060rank\u0060 is the document\u0027s 1-based position in that clause\u0027s ranking. A document\u0027s \u0060_score\u0060 is that sum.\n\n\u0060fusion\u0060 needs at least 2 \u0060score_by\u0060 clauses and, unless Pinecone Support has raised the limit for the index, at most 5 on an on-demand index or 10 on a dedicated (DRN) index; other counts are rejected with \u0060400\u0060.\n\nUnknown properties are rejected with \u0060400\u0060. For optional properties (\u0060rank_constant\u0060, \u0060window\u0060, and \u0060clauses\u0060), \u0060null\u0060 is treated as omission.",
         "example": {
           "clauses": {
             "lexical": {
@@ -41295,7 +41280,7 @@
             "$ref": "#/components/schemas/Query"
           }
         ],
-        "description": "Each progress frame carries an \u0060id:\u0060 (the sequence number \u2014 send it back as \u0060Last-Event-ID\u0060 to resume), an \u0060event:\u0060 name equal to the QueryEvent \u0060type\u0060, and that event as its JSON \u0060data:\u0060. A final \u0060event: query\u0060 frame closes the stream with the full Query document and no \u0060id:\u0060."
+        "description": "Each progress frame carries an \u0060id:\u0060 (the sequence number \u2014 send it back as \u0060Last-Event-ID\u0060 to resume), an \u0060event:\u0060 name equal to the QueryEvent \u0060type\u0060, and that event as its JSON \u0060data:\u0060. A final \u0060event: query\u0060 frame closes the stream with the full Query document and no \u0060id:\u0060.\n\n\u0060\u0060\u0060\nid: 1\nevent: response.created\ndata: {\u0022type\u0022:\u0022response.created\u0022,\u0022query_id\u0022:\u0022qry_8b3d5f1a\u0022,\u0022session_id\u0022:\u0022ses_4f9c1e2a\u0022}\n\nid: 2\nevent: response.output_text.delta\ndata: {\u0022type\u0022:\u0022response.output_text.delta\u0022,\u0022query_id\u0022:\u0022qry_8b3d5f1a\u0022,\u0022delta\u0022:\u0022Revenue grew 12%...\u0022}\n\nid: 3\nevent: response.completed\ndata: {\u0022type\u0022:\u0022response.completed\u0022,\u0022query_id\u0022:\u0022qry_8b3d5f1a\u0022}\n\nevent: query\ndata: {\u0022id\u0022:\u0022qry_8b3d5f1a\u0022,\u0022object\u0022:\u0022query\u0022,\u0022status\u0022:\u0022completed\u0022,\u0022output\u0022:[...]}\n\u0060\u0060\u0060"
       },
       "QuerySynthesis": {
         "title": "Response synthesis",
@@ -46866,7 +46851,7 @@
       "NexusData202610QueryRequestFilterProperty": {
         "type": "object",
         "additionalProperties": {},
-        "description": "Metadata filter for a NEW session, which then reads only documents whose metadata matches, in every scoped context. Pinned for the session\u0027s life: later turns may omit it or resend the same filter, and any other value is refused. Needs the \u0060search\u0060 or \u0060search_rag\u0060 workflow.\n\nEach key is a field mapped to operators, all of which must hold: \u0060$eq\u0060 and \u0060$ne\u0060 take a string, number or boolean, \u0060$gt\u0060, \u0060$gte\u0060, \u0060$lt\u0060 and \u0060$lte\u0060 a number, \u0060$in\u0060 and \u0060$nin\u0060 a non-empty list of up to 10,000 values, all strings or all numbers, and \u0060$exists\u0060 a boolean. \u0060$and\u0060, \u0060$or\u0060 and \u0060$not\u0060 combine filters. Comparisons are type-strict. On a list field, \u0060$eq\u0060 and \u0060$in\u0060 match any value and \u0060$ne\u0060 and \u0060$nin\u0060 none. A missing field fails \u0060$eq\u0060, \u0060$in\u0060 and the ranges and passes \u0060$ne\u0060, \u0060$nin\u0060 and \u0060$exists: false\u0060. At most 102,400 bytes."
+        "description": "Metadata filter for a NEW session, which then reads only documents whose metadata matches, in every scoped context. Pinned for the session\u0027s life: later turns may omit it or resend the same filter, and any other value is refused. Needs the \u0060search\u0060 or \u0060search_rag\u0060 workflow. Nexus ignores unknown request fields, so a misspelled \u0060filter\u0060 starts an unfiltered session.\n\nEach key is a field mapped to operators, all of which must hold: \u0060$eq\u0060 and \u0060$ne\u0060 take a string, number or boolean, \u0060$gt\u0060, \u0060$gte\u0060, \u0060$lt\u0060 and \u0060$lte\u0060 a number, \u0060$in\u0060 and \u0060$nin\u0060 a non-empty list of up to 10,000 values, all strings or all numbers, and \u0060$exists\u0060 a boolean. \u0060$and\u0060, \u0060$or\u0060 and \u0060$not\u0060 combine filters. Comparisons are type-strict. On a list field, \u0060$eq\u0060 and \u0060$in\u0060 match any value and \u0060$ne\u0060 and \u0060$nin\u0060 none. A missing field fails \u0060$eq\u0060, \u0060$in\u0060 and the ranges and passes \u0060$ne\u0060, \u0060$nin\u0060 and \u0060$exists: false\u0060. At most 102,400 bytes."
       },
       "SearchInputShapeProperty": {
         "type": "object",
@@ -51962,7 +51947,7 @@
     "NexusData202610QueryRequestFilter": {
       "type": "object",
       "additionalProperties": {},
-      "description": "Metadata filter for a NEW session, which then reads only documents whose metadata matches, in every scoped context. Pinned for the session\u0027s life: later turns may omit it or resend the same filter, and any other value is refused. Needs the \u0060search\u0060 or \u0060search_rag\u0060 workflow.\n\nEach key is a field mapped to operators, all of which must hold: \u0060$eq\u0060 and \u0060$ne\u0060 take a string, number or boolean, \u0060$gt\u0060, \u0060$gte\u0060, \u0060$lt\u0060 and \u0060$lte\u0060 a number, \u0060$in\u0060 and \u0060$nin\u0060 a non-empty list of up to 10,000 values, all strings or all numbers, and \u0060$exists\u0060 a boolean. \u0060$and\u0060, \u0060$or\u0060 and \u0060$not\u0060 combine filters. Comparisons are type-strict. On a list field, \u0060$eq\u0060 and \u0060$in\u0060 match any value and \u0060$ne\u0060 and \u0060$nin\u0060 none. A missing field fails \u0060$eq\u0060, \u0060$in\u0060 and the ranges and passes \u0060$ne\u0060, \u0060$nin\u0060 and \u0060$exists: false\u0060. At most 102,400 bytes."
+      "description": "Metadata filter for a NEW session, which then reads only documents whose metadata matches, in every scoped context. Pinned for the session\u0027s life: later turns may omit it or resend the same filter, and any other value is refused. Needs the \u0060search\u0060 or \u0060search_rag\u0060 workflow. Nexus ignores unknown request fields, so a misspelled \u0060filter\u0060 starts an unfiltered session.\n\nEach key is a field mapped to operators, all of which must hold: \u0060$eq\u0060 and \u0060$ne\u0060 take a string, number or boolean, \u0060$gt\u0060, \u0060$gte\u0060, \u0060$lt\u0060 and \u0060$lte\u0060 a number, \u0060$in\u0060 and \u0060$nin\u0060 a non-empty list of up to 10,000 values, all strings or all numbers, and \u0060$exists\u0060 a boolean. \u0060$and\u0060, \u0060$or\u0060 and \u0060$not\u0060 combine filters. Comparisons are type-strict. On a list field, \u0060$eq\u0060 and \u0060$in\u0060 match any value and \u0060$ne\u0060 and \u0060$nin\u0060 none. A missing field fails \u0060$eq\u0060, \u0060$in\u0060 and the ranges and passes \u0060$ne\u0060, \u0060$nin\u0060 and \u0060$exists: false\u0060. At most 102,400 bytes."
     },
     "SearchInputShape": {
       "type": "object",

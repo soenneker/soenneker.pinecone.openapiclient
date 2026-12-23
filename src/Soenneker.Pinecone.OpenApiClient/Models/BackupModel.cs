@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Pinecone.OpenApiClient.Models
 {
     /// <summary>
-    /// The BackupModel describes the configuration and status of a Pinecone backup.
+    /// The BackupModel describes the configuration and status of a Pinecone backup. When `status` is `Scheduled`, `scheduled_execution_at` is set to the planned run time.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BackupModel : IAdditionalDataHolder, IParsable
@@ -34,6 +34,8 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
             else if (parseNode.GetChildNode("record_count") is { } nullNodeRecordCount && nullNodeRecordCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecordCount = null;
             if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
             else if (parseNode.GetChildNode("region") is { } nullNodeRegion && nullNodeRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Region = null;
+            if (parseNode.GetChildNode("scheduled_execution_at") is null) { _explicitNullValueScheduledExecutionAt = default!; _explicitNullProperties?.Remove("scheduled_execution_at"); }
+            else if (parseNode.GetChildNode("scheduled_execution_at") is { } nullNodeScheduledExecutionAt && nullNodeScheduledExecutionAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScheduledExecutionAt = null;
             if (parseNode.GetChildNode("schema") is null) { _explicitNullValueSchema = default!; _explicitNullProperties?.Remove("schema"); }
             else if (parseNode.GetChildNode("schema") is { } nullNodeSchema && nullNodeSchema.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Schema = null;
             if (parseNode.GetChildNode("size_bytes") is null) { _explicitNullValueSizeBytes = default!; _explicitNullProperties?.Remove("size_bytes"); }
@@ -111,6 +113,9 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string Region { get => _explicitNullValueRegion; set { _explicitNullValueRegion = value; AdditionalData?.Remove("region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("region"); else _explicitNullProperties?.Remove("region"); } }
         private string _explicitNullValueRegion = default!;
 #endif
+        /// <summary>Present when `status` is `Scheduled`. RFC 3339 timestamp when the backup is planned to run.</summary>
+        public DateTimeOffset? ScheduledExecutionAt { get => _explicitNullValueScheduledExecutionAt; set { _explicitNullValueScheduledExecutionAt = value; AdditionalData?.Remove("scheduled_execution_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduled_execution_at"); else _explicitNullProperties?.Remove("scheduled_execution_at"); } }
+        private DateTimeOffset? _explicitNullValueScheduledExecutionAt = default!;
         /// <summary>The schema of a Pinecone index. The schema defines the typed fields that documents in the index can contain, including vector fields, string fields searched by full-text search or by embeddings, and metadata fields.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -147,7 +152,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         public string SourceIndexName { get => _explicitNullValueSourceIndexName; set { _explicitNullValueSourceIndexName = value; AdditionalData?.Remove("source_index_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source_index_name"); else _explicitNullProperties?.Remove("source_index_name"); } }
         private string _explicitNullValueSourceIndexName = default!;
 #endif
-        /// <summary>Current status of the backup.</summary>
+        /// <summary>Current status of the backup. `Scheduled` means a backup schedule has queued the backup and it has not started yet; it begins at `scheduled_execution_at`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
@@ -190,7 +195,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "backup_id", n => { BackupId = n.GetStringValue(); } },
                 { "cloud", n => { Cloud = n.GetStringValue(); } },
@@ -200,6 +205,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
                 { "namespace_count", n => { NamespaceCount = n.GetLongValue(); } },
                 { "record_count", n => { RecordCount = n.GetLongValue(); } },
                 { "region", n => { Region = n.GetStringValue(); } },
+                { "scheduled_execution_at", n => { ScheduledExecutionAt = n.GetDateTimeOffsetValue(); } },
                 { "schema", n => { Schema = n.GetObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.IndexSchema>(global::Soenneker.Pinecone.OpenApiClient.Models.IndexSchema.CreateFromDiscriminatorValue); } },
                 { "size_bytes", n => { SizeBytes = n.GetLongValue(); } },
                 { "source_index_deleted_at", n => { SourceIndexDeletedAt = n.GetDateTimeOffsetValue(); } },
@@ -224,6 +230,7 @@ namespace Soenneker.Pinecone.OpenApiClient.Models
             writer.WriteLongValue("namespace_count", NamespaceCount);
             writer.WriteLongValue("record_count", RecordCount);
             writer.WriteStringValue("region", Region);
+            writer.WriteDateTimeOffsetValue("scheduled_execution_at", ScheduledExecutionAt);
             writer.WriteObjectValue<global::Soenneker.Pinecone.OpenApiClient.Models.IndexSchema>("schema", Schema);
             writer.WriteLongValue("size_bytes", SizeBytes);
             writer.WriteDateTimeOffsetValue("source_index_deleted_at", SourceIndexDeletedAt);

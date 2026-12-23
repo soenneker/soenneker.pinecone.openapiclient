@@ -21098,7 +21098,7 @@
           "Document Operations"
         ],
         "summary": "Search documents",
-        "description": "Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to a query that Pinecone embeds with a field's own model).\n\nOn a `media` field, an `embed` scoring method's query can be text, a file such as an image or a PDF, or a list of text and files, embedded into one vector.\n\nReturns the top-k most similar documents along with their scores and requested fields.\n\nTo combine clauses of different types, such as a `text` clause and an `embed` clause, set `fusion` to fuse their rankings. A valid fused search returns `412` where rank fusion is disabled. Request validation can return `400` before the availability check.",
+        "description": "Search for documents in a namespace using one or more scoring methods (dense vector, sparse vector, text, or query string similarity, or similarity to a query that Pinecone embeds with a field's own model).\n\nOn a `media` field, an `embed` scoring method's query can be text, a file such as an image or a PDF, or a list of text and files, embedded into one vector.\n\nReturns the top-k most similar documents along with their scores and requested fields.\n\nTo combine clauses of different types, such as a `text` clause and an `embed` clause, set `fusion` to fuse their rankings.",
         "operationId": "db_data_2026_10_searchDocuments",
         "parameters": [
           {
@@ -21444,28 +21444,6 @@
               "text/plain": {
                 "schema": {
                   "$ref": "#/components/schemas/db_data_2026_10_UnauthorizedMessage"
-                }
-              }
-            }
-          },
-          "412": {
-            "description": "A valid fused search was sent to an index where rank fusion is disabled. Request validation can return `400` before the availability check. To retry, remove `fusion` and search with one `score_by` clause. To retry with several clauses, keep only `text` or `query_string` clauses and remove `fusion` and all clause aliases.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/db_data_2026_10_ErrorResponse"
-                },
-                "examples": {
-                  "fusion-not-enabled": {
-                    "summary": "Rank fusion is not enabled.",
-                    "value": {
-                      "error": {
-                        "code": "FAILED_PRECONDITION",
-                        "message": "Rank fusion ('fusion' in a document search) is not enabled for this index yet. Remove 'fusion' and search with a single 'score_by' clause, or with only 'text' and 'query_string' clauses."
-                      },
-                      "status": 412
-                    }
-                  }
                 }
               }
             }
@@ -27403,7 +27381,7 @@
           "Query"
         ],
         "summary": "Run one KnowQL query turn",
-        "description": "Send `ask` and, on a new session, a `scope` of 1–10 contexts; continue an existing one with `session_id` or `previous_query_id`. Scoped search contexts must be curated, and a scope may not mix work and search contexts. Read the answer from `output[].content[].text`.\n\nOn a new session, `filter` pins a metadata filter that every turn runs under. Nexus ignores unknown request fields, so a misspelled `filter` starts an unfiltered session.\n\n`stream` and `background` are mutually exclusive. `background: true` returns `202` with an `in_progress` query to poll. `stream: true` emits an SSE stream whose `event:` names are the event `type` (see `QueryEvent`), closed by a final `query` frame carrying the whole turn:\n\n``` id: 1 event: response.created data: {\"type\":\"response.created\",\"query_id\":\"qry_8b3d5f1a\",\"session_id\":\"ses_4f9c1e2a\"}\n\nid: 2 event: response.output_text.delta data: {\"type\":\"response.output_text.delta\",\"query_id\":\"qry_8b3d5f1a\",\"delta\":\"Revenue grew 12%...\"}\n\nid: 3 event: response.completed data: {\"type\":\"response.completed\",\"query_id\":\"qry_8b3d5f1a\"}\n\nevent: query data: {\"id\":\"qry_8b3d5f1a\",\"object\":\"query\",\"status\":\"completed\",\"output\":[...]} ```",
+        "description": "Run one turn of a KnowQL query. Start a session with `ask` and `scope`, or continue one with `session_id` or `previous_query_id`. Read the answer from `output[].content[].text`.",
         "operationId": "nexus_data_2026_10_query",
         "parameters": [
           {
@@ -32293,13 +32271,20 @@
           },
           "status": {
             "type": "string",
-            "description": "Current status of the backup.",
+            "description": "Current status of the backup. `Scheduled` means a backup schedule has queued the backup and it has not started yet; it begins at `scheduled_execution_at`.",
             "example": "Ready",
             "x-enum": [
+              "Scheduled",
               "Initializing",
               "Ready",
               "InitializationFailed"
             ]
+          },
+          "scheduled_execution_at": {
+            "type": "string",
+            "description": "Present when `status` is `Scheduled`. RFC 3339 timestamp when the backup is planned to run.",
+            "format": "date-time",
+            "example": "2026-04-04T06:00:00+00:00"
           },
           "cloud": {
             "type": "string",
@@ -32345,7 +32330,7 @@
             "example": "2025-02-04T10:30:00Z"
           }
         },
-        "description": "The BackupModel describes the configuration and status of a Pinecone backup."
+        "description": "The BackupModel describes the configuration and status of a Pinecone backup. When `status` is `Scheduled`, `scheduled_execution_at` is set to the planned run time."
       },
       "BackupScheduleHistoryItem": {
         "required": [
@@ -37657,7 +37642,7 @@
             "example": true
           }
         },
-        "description": "How a search combines the rankings of several `score_by` clauses. Each clause ranks documents on its own, and the fused ranking orders documents by the sum, over the clauses that returned them, of `weight / (rank_constant + rank)`, where `rank` is the document's 1-based position in that clause's ranking. A document's `_score` is that sum.\n\n`fusion` needs at least 2 `score_by` clauses and, unless Pinecone Support has raised the limit for the index, at most 5 on an on-demand index or 10 on a dedicated (DRN) index; other counts are rejected with `400`.\n\nUnknown properties are rejected with `400`. For optional properties (`rank_constant`, `window`, and `clauses`), `null` is treated as omission.\n\nA valid fused search returns `412` where rank fusion is disabled. Request validation can return `400` before the availability check. When retrying with several `text` or `query_string` clauses, remove `fusion` and all clause aliases.",
+        "description": "How a search combines the rankings of several `score_by` clauses. Each clause ranks documents on its own, and the fused ranking orders documents by the sum, over the clauses that returned them, of `weight / (rank_constant + rank)`, where `rank` is the document's 1-based position in that clause's ranking. A document's `_score` is that sum.\n\n`fusion` needs at least 2 `score_by` clauses and, unless Pinecone Support has raised the limit for the index, at most 5 on an on-demand index or 10 on a dedicated (DRN) index; other counts are rejected with `400`.\n\nUnknown properties are rejected with `400`. For optional properties (`rank_constant`, `window`, and `clauses`), `null` is treated as omission.",
         "example": {
           "clauses": {
             "lexical": {
@@ -43605,7 +43590,7 @@
           "filter": {
             "type": "object",
             "additionalProperties": { },
-            "description": "Metadata filter for a NEW session, which then reads only documents whose metadata matches, in every scoped context. Pinned for the session's life: later turns may omit it or resend the same filter, and any other value is refused. Needs the `search` or `search_rag` workflow.\n\nEach key is a field mapped to operators, all of which must hold: `$eq` and `$ne` take a string, number or boolean, `$gt`, `$gte`, `$lt` and `$lte` a number, `$in` and `$nin` a non-empty list of up to 10,000 values, all strings or all numbers, and `$exists` a boolean. `$and`, `$or` and `$not` combine filters. Comparisons are type-strict. On a list field, `$eq` and `$in` match any value and `$ne` and `$nin` none. A missing field fails `$eq`, `$in` and the ranges and passes `$ne`, `$nin` and `$exists: false`. At most 102,400 bytes."
+            "description": "Metadata filter for a NEW session, which then reads only documents whose metadata matches, in every scoped context. Pinned for the session's life: later turns may omit it or resend the same filter, and any other value is refused. Needs the `search` or `search_rag` workflow. Nexus ignores unknown request fields, so a misspelled `filter` starts an unfiltered session.\n\nEach key is a field mapped to operators, all of which must hold: `$eq` and `$ne` take a string, number or boolean, `$gt`, `$gte`, `$lt` and `$lte` a number, `$in` and `$nin` a non-empty list of up to 10,000 values, all strings or all numbers, and `$exists` a boolean. `$and`, `$or` and `$not` combine filters. Comparisons are type-strict. On a list field, `$eq` and `$in` match any value and `$ne` and `$nin` none. A missing field fails `$eq`, `$in` and the ranges and passes `$ne`, `$nin` and `$exists: false`. At most 102,400 bytes."
           },
           "stream": {
             "type": "boolean",
@@ -43787,7 +43772,7 @@
             "$ref": "#/components/schemas/Query"
           }
         ],
-        "description": "Each progress frame carries an `id:` (the sequence number — send it back as `Last-Event-ID` to resume), an `event:` name equal to the QueryEvent `type`, and that event as its JSON `data:`. A final `event: query` frame closes the stream with the full Query document and no `id:`."
+        "description": "Each progress frame carries an `id:` (the sequence number — send it back as `Last-Event-ID` to resume), an `event:` name equal to the QueryEvent `type`, and that event as its JSON `data:`. A final `event: query` frame closes the stream with the full Query document and no `id:`.\n\n```\nid: 1\nevent: response.created\ndata: {\"type\":\"response.created\",\"query_id\":\"qry_8b3d5f1a\",\"session_id\":\"ses_4f9c1e2a\"}\n\nid: 2\nevent: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"query_id\":\"qry_8b3d5f1a\",\"delta\":\"Revenue grew 12%...\"}\n\nid: 3\nevent: response.completed\ndata: {\"type\":\"response.completed\",\"query_id\":\"qry_8b3d5f1a\"}\n\nevent: query\ndata: {\"id\":\"qry_8b3d5f1a\",\"object\":\"query\",\"status\":\"completed\",\"output\":[...]}\n```"
       },
       "QuerySynthesis": {
         "title": "Response synthesis",
